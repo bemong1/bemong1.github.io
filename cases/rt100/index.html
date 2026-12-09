@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="ko" id="top"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>실외 자율주행 시스템: 개선·최적화와 장애물 인식 · 김웅기 · 포트폴리오</title><meta name="description" content="자율주행 운반로봇 RT100 · 2025.07 ~ 현재 — 실외 자율주행 시스템: 개선·최적화와 장애물 인식"><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://bemong1.github.io/cases/rt100/"><meta property="og:type" content="article"><meta property="og:title" content="실외 자율주행 시스템: 개선·최적화와 장애물 인식 · 김웅기 · 포트폴리오"><meta property="og:description" content="자율주행 운반로봇 RT100 · 2025.07 ~ 현재 — 실외 자율주행 시스템: 개선·최적화와 장애물 인식"><meta property="og:site_name" content="김웅기 · 포트폴리오"><meta property="og:locale" content="ko_KR"><meta property="og:url" content="https://bemong1.github.io/cases/rt100/"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230B1215%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%232A3942%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%225%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%2305C27A%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%225%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%232A3942%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2213%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%232A3942%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2213%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2213%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%231EC8E8%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2221%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%236C5CF5%22%20fill-opacity%3D%220.72%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2221%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%232A3942%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2221%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%232A3942%22%2F%3E%3C%2Fsvg%3E"><script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.DQMTMnMD.css"></head> <body class="page-case"> <a class="skip-link" href="#main-content">본문으로 건너뛰기</a> <div class="reading-progress no-print" aria-hidden="true"> <div class="reading-progress__fill" data-reading-progress></div> </div> <script>
+  (function () {
+    try {
+      var bar = document.querySelector('[data-reading-progress]');
+      if (!bar) return;
+
+      var rafId = 0;
+
+      function updateProgress() {
+        rafId = 0;
+        var doc = document.documentElement;
+        var scrollTop = window.scrollY || doc.scrollTop || 0;
+        var maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+        var ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+        bar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+      }
+
+      function schedule() {
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(updateProgress);
+        }
+      }
+
+      updateProgress();
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule, { passive: true });
+    } catch (e) {}
+  })();
+</script>  <header class="top-nav no-print"> <div class="top-nav__inner container"> <nav class="view-switch" aria-label="포트폴리오 보기 방식"> <span class="view-switch__label"> <span class="view-switch__owner">김웅기</span> <span>포트폴리오</span> </span> <span class="view-switch__group"> <a class="view-switch__item" href="/"> <svg class="ui-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">              <rect x="2.2" y="2.4" width="11.6" height="4.6" rx="1"></rect> <rect x="2.2" y="9" width="11.6" height="4.6" rx="1"></rect>   </svg> <span>펼쳐 보기</span> </a><a class="view-switch__item" href="/cards/"> <svg class="ui-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">               <rect x="2.2" y="2.2" width="4.8" height="4.8" rx="1"></rect> <rect x="9" y="2.2" width="4.8" height="4.8" rx="1"></rect> <rect x="2.2" y="9" width="4.8" height="4.8" rx="1"></rect> <rect x="9" y="9" width="4.8" height="4.8" rx="1"></rect>  </svg> <span>카드 보기</span> </a> </span> </nav> <nav class="top-nav__actions" aria-label="페이지 이동 및 설정"> <a class="top-pill" href="/resume/"> <svg class="ui-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">     <path d="M4 2.2h5.2L12.8 5.8v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3.2a1 1 0 0 1 1-1z"></path> <path d="M9 2.4V6h3.6"></path> <path d="M5.4 8.6h5.2"></path> <path d="M5.4 11.2h3.6"></path>            </svg> <span>이력서</span> </a>  <button class="top-pill theme-toggle" type="button" data-theme-toggle aria-label="어두운 테마로 전환"> <svg class="ui-icon theme-toggle__icon theme-toggle__icon--moon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">           <path d="M12.6 9.9A5.2 5.2 0 0 1 6.1 3.4a5.4 5.4 0 1 0 6.5 6.5z"></path>    </svg> <svg class="ui-icon theme-toggle__icon theme-toggle__icon--sun" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">           <circle cx="8" cy="8" r="2.8"></circle> <path d="M8 1.8v1.5M8 12.7v1.5M1.8 8h1.5M12.7 8h1.5M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M12.4 3.6l-1.1 1.1M4.7 11.3l-1.1 1.1"></path>      </svg> <span data-theme-label>어둡게</span> </button> </nav> </div> </header> <main id="main-content" class="case-page-main"> <div class="container"> <header class="case-hero"> <p class="print-author">김웅기</p> <p class="case-hero__kicker"> <span>자율주행 운반로봇 RT100 · 2025.07 ~ 현재</span>  </p> <h1 class="case-hero__title">실외 자율주행 시스템: 개선·최적화와 장애물 인식</h1> <div class="case-hero__meta" aria-label="사례 개요 정보"> <div class="case-hero__meta-line"> <span class="case-hero__meta-key">소속</span> <span class="case-hero__meta-val"> <strong>대동에이아이랩</strong> · 책임연구원  <span class="case-hero__period">(2024.10 ~ 현재)</span> </span> </div> <div class="case-hero__meta-line"> <span class="case-hero__meta-key">역할</span> <span class="case-hero__meta-val">자율주행 시스템 개발·관리(기존 설계의 개선·최적화)와 인식(perception) 담당.</span> </div> <ul class="stack-chips case-hero__stack" aria-label="사용 기술"> <li class="stack-chip">ROS 2</li><li class="stack-chip">C++</li><li class="stack-chip">CUDA</li><li class="stack-chip">TensorRT</li> </ul> </div> </header> <section class="case-summary-section" aria-label="사례 요약"> <ul class="metric-tiles" aria-label="주요 수치"> <li class="metric-tile"> <span class="metric-tile__value metric-tile__value--medium"> 엔트리급 보드 한 대 </span> <span class="metric-tile__meta"> <span class="metric-tile__label">측위·인식·주행·제어를 한 대에서 실시간으로</span>  </span> </li><li class="metric-tile"> <span class="metric-tile__value metric-tile__value--short"> 약 2배 </span> <span class="metric-tile__meta"> <span class="metric-tile__label">장애물 지도 갱신 속도 (최적화 전 대비)</span> <a class="evidence-pill evidence-pill--step-3" href="#evidence-log" title="개발 기록에 적힌 값"> <span class="evidence-pill__dot" aria-hidden="true"></span> <span>기록</span> </a> </span> </li><li class="metric-tile"> <span class="metric-tile__value metric-tile__value--short"> 안전 동작 검증 </span> <span class="metric-tile__meta"> <span class="metric-tile__label">주행 중 정지·명령 두절 상황을 실제 로봇으로 시험</span> <a class="evidence-pill evidence-pill--step-1" href="#evidence-robot" title="실제 로봇에서 측정"> <span class="evidence-pill__dot" aria-hidden="true"></span> <span>실차</span> </a> </span> </li> </ul> <ol class="step-points" aria-label="핵심 요약"> <li class="step-points__item"> <span class="step-chip step-chip--1"> <span class="step-chip__num" aria-hidden="true"> 1 </span> <strong class="step-chip__label">문제</strong> </span> <p class="step-points__text">과수원과 농지를 달리는 로봇에서 측위, 인식, 주행, 차량 제어, 관제 연동이 엔트리급 보드 한 대에서 함께 돌아야 합니다. 연산 여유가 적어 모듈마다 최적화가 필요하고, 그런 조건에서도 오작동 같은 안전 문제가 없어야 합니다.</p> </li><li class="step-points__item"> <span class="step-chip step-chip--2"> <span class="step-chip__num" aria-hidden="true"> 2 </span> <strong class="step-chip__label">한 일 · 시스템</strong> </span> <p class="step-points__text">기존에 있던 설계를 개선·최적화하며 시스템을 개발·관리했습니다. 부팅과 상태 감시, 차량 제어 연동, 주행 계획, 관제 연동처럼 자율주행을 떠받치는 기능을 구현하고 다듬었습니다.</p> </li><li class="step-points__item"> <span class="step-chip step-chip--3"> <span class="step-chip__num" aria-hidden="true"> 3 </span> <strong class="step-chip__label">한 일 · 인식</strong> </span> <p class="step-points__text">장애물 인식, 처리, 회피로 이어지는 인식(perception)을 담당했습니다. 포인트 클라우드와 영상 세그멘테이션을 GPU에서 융합해 주행용 장애물 지도를 만들고, 경로가 막히면 우회하게 했습니다. 최적화로 장애물 지도 갱신 속도는 약 두 배가 됐습니다.</p> </li><li class="step-points__item"> <span class="step-chip step-chip--4"> <span class="step-chip__num" aria-hidden="true"> 4 </span> <strong class="step-chip__label">결과</strong> </span> <p class="step-points__text">실제 과수원 주행 시험 결과를 반영하며 개선해 왔습니다. 원격 업데이트(OTA)와 배포 절차를 갖췄고, 주행 데이터를 모아 학습에 쓰는 데이터 수집 기능도 직접 개발했습니다.</p> </li> </ol>  <div class="case-visuals">  <figure class="fig-block"> <div id="fig-detail-rt100-summary" class="fig-frame" style="--fig-min-w: 680px;"><svg xmlns="http://www.w3.org/2000/svg" class="fig-rt100" viewBox="0 0 808 250" role="img" aria-label="RT100 자율주행 시스템 구성 개념도">
+<style>#fig-detail-rt100-summary .fig-rt100 rect{fill:var(--surface);stroke:var(--muted);stroke-width:1}#fig-detail-rt100-summary .fig-rt100 rect.ext{fill:none;stroke-dasharray:4 3}#fig-detail-rt100-summary .fig-rt100 rect.band{fill:none;stroke:var(--fg);stroke-width:1.2}#fig-detail-rt100-summary .fig-rt100 text{fill:var(--fg);font-size:12.5px;font-weight:600}#fig-detail-rt100-summary .fig-rt100 text.s{fill:var(--muted);font-size:11px;font-weight:400}#fig-detail-rt100-summary .fig-rt100 .ln{stroke:var(--muted);stroke-width:1.3;fill:none}#fig-detail-rt100-summary .fig-rt100 .dot{stroke-dasharray:2 3}#fig-detail-rt100-summary .fig-rt100 marker path{fill:var(--muted)}
+</style>
+<defs><marker id="fig-detail-rt100-summary__ah1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z"/></marker></defs><rect class="band" x="10" y="8" width="654" height="40" rx="8"/><text x="24" y="33">시스템 관리</text><text class="s" x="108" y="33">부팅 · 상태 감시 · 장치 상태 보고</text><path class="ln dot" d="M69,48 V78 M203,48 V78 M337,48 V78 M471,48 V78 M605,48 V78"/><g text-anchor="middle"><rect x="10" y="78" width="118" height="64" rx="8"/><text x="69" y="106">센서</text><text class="s" x="69" y="125">영상 · 깊이 · 위치</text><rect x="144" y="78" width="118" height="64" rx="8"/><text x="203" y="106">측위</text><text class="s" x="203" y="125">센서 융합</text><rect x="278" y="78" width="118" height="64" rx="8"/><text x="337" y="106">인식</text><text class="s" x="337" y="125">장애물 지도 (GPU)</text><rect x="412" y="78" width="118" height="64" rx="8"/><text x="471" y="106">주행</text><text class="s" x="471" y="125">경로 계획 · 회피</text><rect x="546" y="78" width="118" height="64" rx="8"/><text x="605" y="106">차량 제어</text><text class="s" x="605" y="125">명령 · 상태 중계</text><rect class="ext" x="680" y="78" width="118" height="64" rx="8"/><text x="739" y="106">차량 제어기</text><text class="s" x="739" y="125">구동 · 제동</text><rect x="144" y="186" width="252" height="56" rx="8"/><text x="270" y="209">지도</text><text class="s" x="270" y="227">주행 경로 기록 · 경로 지도</text><rect x="470" y="186" width="194" height="56" rx="8"/><text x="567" y="209">관제 연동 · 원격 업데이트</text><text class="s" x="567" y="227">명령 수신 · 상태 송신</text><rect class="ext" x="680" y="186" width="118" height="56" rx="8"/><text x="739" y="218">관제 서버 · 앱</text></g><path class="ln" marker-end="url(#fig-detail-rt100-summary__ah1)" d="M128,110 H143"/><path class="ln" marker-end="url(#fig-detail-rt100-summary__ah1)" d="M262,110 H277"/><path class="ln" marker-end="url(#fig-detail-rt100-summary__ah1)" d="M396,110 H411"/><path class="ln" marker-end="url(#fig-detail-rt100-summary__ah1)" d="M530,110 H545"/><path class="ln" marker-start="url(#fig-detail-rt100-summary__ah1)" marker-end="url(#fig-detail-rt100-summary__ah1)" d="M665,110 H679"/><path class="ln" marker-end="url(#fig-detail-rt100-summary__ah1)" d="M396,214 H440 V143"/><path class="ln" marker-start="url(#fig-detail-rt100-summary__ah1)" marker-end="url(#fig-detail-rt100-summary__ah1)" d="M500,185 V143"/><path class="ln" marker-start="url(#fig-detail-rt100-summary__ah1)" marker-end="url(#fig-detail-rt100-summary__ah1)" d="M605,185 V143"/><path class="ln" marker-start="url(#fig-detail-rt100-summary__ah1)" marker-end="url(#fig-detail-rt100-summary__ah1)" d="M665,214 H679"/></svg></div> <figcaption class="fig-caption"> <strong>그림 1. </strong> <span>시스템 구성 (개념도)</span> </figcaption> </figure> <div class="media-gallery media-gallery--grid"><figure class="media-card media-card--embed"><div class="media-frame media-frame--embed" data-video-embed data-video-id="pgSRoHdayDc" data-video-start="49" data-video-title="예초·운반 시연 · 대동TV 공개 영상"><span class="media-badge media-badge--step-1"><span class="media-badge__dot" aria-hidden="true"></span><span>예초·운반 시연 · 대동TV 공개 영상</span></span><img src="/media/rt100-mowing-demo.jpg" alt="" decoding="async"><a class="media-play" href="https://www.youtube.com/watch?v=pgSRoHdayDc&amp;t=49s" target="_blank" rel="noopener noreferrer" aria-label="영상 재생: 예초·운반 시연 · 대동TV 공개 영상" data-video-play><span class="media-play__btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M8.5 5.6v12.8a.7.7 0 0 0 1.07.6l10.1-6.4a.7.7 0 0 0 0-1.2L9.57 5a.7.7 0 0 0-1.07.6z"></path></svg></span></a></div><p class="media-caption">영상 앞부분의 공장 실내 주행 장면은 다른 팀의 작업입니다.</p><figcaption class="media-video-print-caption">
+영상 · youtu.be/pgSRoHdayDc?t=49</figcaption></figure><figure class="media-card media-card--embed"><div class="media-frame media-frame--embed" data-video-embed data-video-id="-XcIZjtktv4" data-video-start="800" data-video-title="지정 경로 주행 · 대동로보틱스 공개 영상"><span class="media-badge media-badge--step-2"><span class="media-badge__dot" aria-hidden="true"></span><span>지정 경로 주행 · 대동로보틱스 공개 영상</span></span><img src="/media/rt100-route-driving.jpg" alt="" decoding="async"><a class="media-play" href="https://www.youtube.com/watch?v=-XcIZjtktv4&amp;t=800s" target="_blank" rel="noopener noreferrer" aria-label="영상 재생: 지정 경로 주행 · 대동로보틱스 공개 영상" data-video-play><span class="media-play__btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M8.5 5.6v12.8a.7.7 0 0 0 1.07.6l10.1-6.4a.7.7 0 0 0 0-1.2L9.57 5a.7.7 0 0 0-1.07.6z"></path></svg></span></a></div><figcaption class="media-video-print-caption">
+영상 · youtu.be/-XcIZjtktv4?t=800</figcaption></figure></div> </div> </section> <nav class="detail-toc no-print" aria-label="이 글의 목차"> <span class="detail-toc__label">목차</span> <ol class="detail-toc__list"> <li> <a class="detail-toc__pill" href="#sec-0"> 맡은 범위 </a> </li><li> <a class="detail-toc__pill" href="#sec-1"> 장애물 인식 </a> </li><li> <a class="detail-toc__pill" href="#sec-2"> 주행 안전 검증 </a> </li> </ol> </nav> <section class="case-detail-sections" aria-label="상세 내용"> <div class="detail-flow"> <h2 id="sec-0" class="detail-block detail-block--heading"> 맡은 범위 </h2><ul class="detail-block detail-block--list"> <li>시스템: 부팅과 상태 감시, 차량 제어 연동, 주행 계획, 관제 연동, 원격 업데이트. 기존 설계를 바탕으로 구조를 정리하고, 엔트리급 보드 한 대에서 안정적으로 돌도록 최적화했습니다.</li><li>인식(perception): 장애물 인식·처리·회피를 담당했고, 인식 모듈을 직접 개발했습니다.</li><li>데이터 수집: 주행 중 영상을 모아 학습 서버로 올리는 수집 기능을 주행과 분리된 구조로 직접 개발했습니다.</li> </ul><h2 id="sec-1" class="detail-block detail-block--heading"> 장애물 인식 </h2><p class="detail-block detail-block--paragraph">과수원에서는 풀, 처진 가지, 지면 굴곡이 깊이 센서에 모두 장애물처럼 잡힙니다. 그대로 쓰면 로봇이 계속 서고, 기준을 느슨하게 하면 사람과 물체를 놓칩니다. 그래서 포인트 클라우드(기하 정보)와 영상 세그멘테이션(의미 정보)을 GPU에서 융합해, 지나가도 되는 것과 피해야 하는 것을 가려 주행용 장애물 지도를 만듭니다.</p><div class="detail-block detail-block--wide"> <figure class="fig-block"> <div id="fig-case-rt100-detail-4" class="fig-frame" style="--fig-min-w: 680px;"><svg xmlns="http://www.w3.org/2000/svg" class="fig-rt100p" viewBox="0 0 808 190" role="img" aria-label="RT100 장애물 인식 구성 개념도">
+<style>#fig-case-rt100-detail-4 .fig-rt100p rect{fill:var(--surface);stroke:var(--muted);stroke-width:1}#fig-case-rt100-detail-4 .fig-rt100p text{fill:var(--fg);font-size:12.5px;font-weight:600}#fig-case-rt100-detail-4 .fig-rt100p text.s{fill:var(--muted);font-size:11px;font-weight:400}#fig-case-rt100-detail-4 .fig-rt100p .ln{stroke:var(--muted);stroke-width:1.3;fill:none}#fig-case-rt100-detail-4 .fig-rt100p marker path{fill:var(--muted)}
+</style>
+<defs><marker id="fig-case-rt100-detail-4__ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z"/></marker></defs><g text-anchor="middle"><rect x="4" y="10" width="136" height="58" rx="8"/><text x="72" y="33">카메라</text><text class="s" x="72" y="51">컬러 · 깊이 영상</text><rect x="170" y="10" width="136" height="58" rx="8"/><text x="238" y="33">포인트 클라우드</text><text class="s" x="238" y="51">GPU 병렬 처리</text><rect x="336" y="10" width="136" height="58" rx="8"/><text x="404" y="33">융합</text><text class="s" x="404" y="51">기하 + 의미 정보</text><rect x="502" y="10" width="136" height="58" rx="8"/><text x="570" y="33">장애물 지도</text><text class="s" x="570" y="51">주행용 격자 지도</text><rect x="668" y="10" width="136" height="58" rx="8"/><text x="736" y="33">주행</text><text class="s" x="736" y="51">경로 계획 · 회피</text><rect x="170" y="122" width="136" height="58" rx="8"/><text x="238" y="145">세그멘테이션</text><text class="s" x="238" y="163">사람 · 물체 영역</text></g><path class="ln" marker-end="url(#fig-case-rt100-detail-4__ah2)" d="M140,39 H169"/><path class="ln" marker-end="url(#fig-case-rt100-detail-4__ah2)" d="M306,39 H335"/><path class="ln" marker-end="url(#fig-case-rt100-detail-4__ah2)" d="M472,39 H501"/><path class="ln" marker-end="url(#fig-case-rt100-detail-4__ah2)" d="M638,39 H667"/><path class="ln" marker-end="url(#fig-case-rt100-detail-4__ah2)" d="M72,68 V151 H169"/><path class="ln" marker-end="url(#fig-case-rt100-detail-4__ah2)" d="M306,151 H404 V69"/></svg></div> <figcaption class="fig-caption"> <strong>그림 2. </strong> <span>장애물 인식 구성 (개념도)</span> </figcaption> </figure> </div><ul class="detail-block detail-block--list"> <li>여러 방식을 시험해, 연산 비용에 비해 효과가 작은 것은 걷어냈습니다.</li><li>실제 과수원 시험 결과를 받아 구조를 단순화했습니다.</li><li>처리 구조를 바꿔 장애물 지도 갱신 속도를 약 두 배로 높였습니다(개발 기록 기준).</li> </ul><h2 id="sec-2" class="detail-block detail-block--heading"> 주행 안전 검증 </h2><p class="detail-block detail-block--paragraph">명령이 끊기거나 정지 명령이 들어오는 상황에서도 로봇이 오작동 없이 멈추는지를 실제 로봇으로 시험했습니다. 문제 제기, 시험 설계, 현장 수행을 맡았습니다. 수정은 꼭 필요한 범위로 줄였고, 그 수정이 불필요한 정지를 만들지 않는지도 따로 검증했습니다.</p> </div> </section> <p class="case-note case-note--detail">재직 중인 회사의 제품이라 구조·알고리즘·수치 같은 구현 세부는 담지 않았습니다.</p> <nav class="case-pager no-print" aria-label="다른 사례로 이동"> <a class="case-pager__card" href="/"> <span class="case-pager__dir">← 돌아가기</span> <span class="case-pager__title">포트폴리오 전체 보기</span> </a> <a class="case-pager__card case-pager__card--next" href="/cases/greenhouse-robot/"> <span class="case-pager__dir">다음 사례 →</span> <span class="case-pager__title">온실 로봇의 카메라 파이프라인과 마커 인식·측위</span> </a> </nav> <p class="print-updated">최종 업데이트 2026-12-09</p> </div> </main> <script>
+  (function () {
+    try {
+      /* 움직임 줄이기를 켠 사용자에게는 자동 재생 클립을 멈춰 둔다. 재생기 조작으로 다시 볼 수 있다. */
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var stopAutoplay = function () {
+          var clips = document.querySelectorAll('video[autoplay]');
+          for (var c = 0; c < clips.length; c++) {
+            clips[c].removeAttribute('autoplay');
+            clips[c].pause();
+          }
+        };
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', stopAutoplay);
+        } else {
+          stopAutoplay();
+        }
+      }
+
+      document.addEventListener('click', function (event) {
+        var target = event.target;
+        if (!target || !target.closest) return;
+        var play = target.closest('[data-video-play]');
+        if (!play) return;
+        /* 새 탭으로 열려는 누름(보조 키, 가운데 단추)은 링크 그대로 둔다. */
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+
+        var frame = play.closest('[data-video-embed]');
+        if (!frame || frame.classList.contains('is-playing')) return;
+        var id = frame.getAttribute('data-video-id') || '';
+        if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return;
+        var start = parseInt(frame.getAttribute('data-video-start') || '0', 10) || 0;
+
+        event.preventDefault();
+
+        /* 다른 영상이 재생 중이면 표지로 되돌린다. 소리가 겹치지 않게 한 번에 하나만 재생한다. */
+        var others = document.querySelectorAll('[data-video-embed].is-playing');
+        for (var i = 0; i < others.length; i++) {
+          var old = others[i].querySelector('iframe');
+          if (old) others[i].removeChild(old);
+          others[i].classList.remove('is-playing');
+        }
+
+        var iframe = document.createElement('iframe');
+        iframe.src =
+          'https://www.youtube-nocookie.com/embed/' +
+          id +
+          '?autoplay=1&rel=0&playsinline=1' +
+          (start > 0 ? '&start=' + start : '');
+        iframe.title = frame.getAttribute('data-video-title') || '영상';
+        iframe.setAttribute(
+          'allow',
+          'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share',
+        );
+        iframe.setAttribute('allowfullscreen', '');
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        frame.classList.add('is-playing');
+        frame.appendChild(iframe);
+      });
+    } catch (e) {}
+  })();
+</script>  <footer class="site-footer site-footer--has-evidence"> <div class="container site-footer__inner"> <section class="evidence-legend" aria-labelledby="evidence-notes-heading"> <h2 id="evidence-notes-heading" class="evidence-legend__title">
+근거 표기
+</h2> <dl class="evidence-legend__list"> <div id="evidence-robot" class="evidence-legend__row"> <dt class="evidence-legend__term"> <span class="evidence-pill evidence-pill--step-1"> <span class="evidence-pill__dot" aria-hidden="true"></span> <span>실차</span> </span> </dt> <dd class="evidence-legend__desc">실제 로봇에서 측정</dd> </div><div id="evidence-replay" class="evidence-legend__row"> <dt class="evidence-legend__term"> <span class="evidence-pill evidence-pill--step-2"> <span class="evidence-pill__dot" aria-hidden="true"></span> <span>재생</span> </span> </dt> <dd class="evidence-legend__desc">녹화 데이터로 측정</dd> </div><div id="evidence-log" class="evidence-legend__row"> <dt class="evidence-legend__term"> <span class="evidence-pill evidence-pill--step-3"> <span class="evidence-pill__dot" aria-hidden="true"></span> <span>기록</span> </span> </dt> <dd class="evidence-legend__desc">개발 기록에 적힌 값</dd> </div> </dl> </section> <div class="footer-meta"> <nav class="footer-nav" aria-label="하단 메뉴"> <a href="/">포트폴리오 펼쳐 보기</a> <span class="footer-sep" aria-hidden="true">·</span> <a href="/cards/">포트폴리오 카드 보기</a> <span class="footer-sep" aria-hidden="true">·</span> <a href="/resume/">이력서</a> <span class="footer-sep" aria-hidden="true">·</span> <a href="#top">맨 위로 ↑</a> </nav>  <p class="footer-updated">최종 업데이트 2026-12-09</p> </div> </div> </footer> <script>
+      (function () {
+        try {
+          var buttons = document.querySelectorAll('[data-theme-toggle]');
+          if (buttons.length) {
+            function getCurrentTheme() {
+              var attr = document.documentElement.dataset.theme;
+              if (attr === 'dark' || attr === 'light') return attr;
+              return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+
+            function applyTheme(theme, persist) {
+              document.documentElement.dataset.theme = theme;
+              document.documentElement.style.colorScheme = theme;
+              if (persist) {
+                try {
+                  localStorage.setItem('theme', theme);
+                } catch (e) {}
+              }
+              var nextLabel = theme === 'dark' ? '밝게' : '어둡게';
+              var ariaLabel = theme === 'dark' ? '밝은 테마로 전환' : '어두운 테마로 전환';
+              for (var i = 0; i < buttons.length; i++) {
+                var btn = buttons[i];
+                btn.setAttribute('aria-label', ariaLabel);
+                btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+                var label = btn.querySelector('[data-theme-label]');
+                if (label) label.textContent = nextLabel;
+              }
+            }
+
+            applyTheme(getCurrentTheme(), false);
+
+            for (var j = 0; j < buttons.length; j++) {
+              buttons[j].addEventListener('click', function () {
+                var next = getCurrentTheme() === 'dark' ? 'light' : 'dark';
+                applyTheme(next, true);
+              });
+            }
+
+            var media = window.matchMedia('(prefers-color-scheme: dark)');
+            if (media && typeof media.addEventListener === 'function') {
+              media.addEventListener('change', function (event) {
+                try {
+                  var stored = localStorage.getItem('theme');
+                  if (stored === 'dark' || stored === 'light') return;
+                } catch (e) {}
+                applyTheme(event.matches ? 'dark' : 'light', false);
+              });
+            }
+          }
+
+          // Ensure collapsible "more" tables print completely
+          var openedForPrint = [];
+          window.addEventListener('beforeprint', function () {
+            openedForPrint = [];
+            var accordions = document.querySelectorAll('details.more-details');
+            for (var a = 0; a < accordions.length; a++) {
+              if (!accordions[a].open) {
+                accordions[a].open = true;
+                openedForPrint.push(accordions[a]);
+              }
+            }
+          });
+          window.addEventListener('afterprint', function () {
+            for (var b = 0; b < openedForPrint.length; b++) {
+              openedForPrint[b].open = false;
+            }
+            openedForPrint = [];
+          });
+        } catch (e) {}
+      })();
+    </script> </body> </html>

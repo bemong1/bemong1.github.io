@@ -1,0 +1,1786 @@
+<!DOCTYPE html><html lang="ko" id="top"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>보정 장비 없이 카메라 캘리브레이션, 짐벌 동기화 · 김웅기 · 포트폴리오</title><meta name="description" content="3D 캘리브레이션 · 3축 짐벌 동기화 · 2018 ~ 2021 — 보정 장비 없이 카메라 캘리브레이션, 짐벌 동기화"><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://bemong1.github.io/cases/calibration-gimbal/"><meta property="og:type" content="article"><meta property="og:title" content="보정 장비 없이 카메라 캘리브레이션, 짐벌 동기화 · 김웅기 · 포트폴리오"><meta property="og:description" content="3D 캘리브레이션 · 3축 짐벌 동기화 · 2018 ~ 2021 — 보정 장비 없이 카메라 캘리브레이션, 짐벌 동기화"><meta property="og:site_name" content="김웅기 · 포트폴리오"><meta property="og:locale" content="ko_KR"><meta property="og:url" content="https://bemong1.github.io/cases/calibration-gimbal/"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230B1215%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%232A3942%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%225%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%2305C27A%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%225%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%232A3942%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2213%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%232A3942%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2213%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2213%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%231EC8E8%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2221%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%236C5CF5%22%20fill-opacity%3D%220.72%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2221%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%232A3942%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2221%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221.5%22%20fill%3D%22%232A3942%22%2F%3E%3C%2Fsvg%3E"><script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.DQMTMnMD.css"></head> <body class="page-case"> <a class="skip-link" href="#main-content">본문으로 건너뛰기</a> <div class="reading-progress no-print" aria-hidden="true"> <div class="reading-progress__fill" data-reading-progress></div> </div> <script>
+  (function () {
+    try {
+      var bar = document.querySelector('[data-reading-progress]');
+      if (!bar) return;
+
+      var rafId = 0;
+
+      function updateProgress() {
+        rafId = 0;
+        var doc = document.documentElement;
+        var scrollTop = window.scrollY || doc.scrollTop || 0;
+        var maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+        var ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+        bar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+      }
+
+      function schedule() {
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(updateProgress);
+        }
+      }
+
+      updateProgress();
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule, { passive: true });
+    } catch (e) {}
+  })();
+</script>  <header class="top-nav no-print"> <div class="top-nav__inner container"> <nav class="view-switch" aria-label="포트폴리오 보기 방식"> <span class="view-switch__label"> <span class="view-switch__owner">김웅기</span> <span>포트폴리오</span> </span> <span class="view-switch__group"> <a class="view-switch__item" href="/"> <svg class="ui-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">              <rect x="2.2" y="2.4" width="11.6" height="4.6" rx="1"></rect> <rect x="2.2" y="9" width="11.6" height="4.6" rx="1"></rect>   </svg> <span>펼쳐 보기</span> </a><a class="view-switch__item" href="/cards/"> <svg class="ui-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">               <rect x="2.2" y="2.2" width="4.8" height="4.8" rx="1"></rect> <rect x="9" y="2.2" width="4.8" height="4.8" rx="1"></rect> <rect x="2.2" y="9" width="4.8" height="4.8" rx="1"></rect> <rect x="9" y="9" width="4.8" height="4.8" rx="1"></rect>  </svg> <span>카드 보기</span> </a> </span> </nav> <nav class="top-nav__actions" aria-label="페이지 이동 및 설정"> <a class="top-pill" href="/resume/"> <svg class="ui-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">     <path d="M4 2.2h5.2L12.8 5.8v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3.2a1 1 0 0 1 1-1z"></path> <path d="M9 2.4V6h3.6"></path> <path d="M5.4 8.6h5.2"></path> <path d="M5.4 11.2h3.6"></path>            </svg> <span>이력서</span> </a>  <button class="top-pill theme-toggle" type="button" data-theme-toggle aria-label="어두운 테마로 전환"> <svg class="ui-icon theme-toggle__icon theme-toggle__icon--moon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">           <path d="M12.6 9.9A5.2 5.2 0 0 1 6.1 3.4a5.4 5.4 0 1 0 6.5 6.5z"></path>    </svg> <svg class="ui-icon theme-toggle__icon theme-toggle__icon--sun" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">           <circle cx="8" cy="8" r="2.8"></circle> <path d="M8 1.8v1.5M8 12.7v1.5M1.8 8h1.5M12.7 8h1.5M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M12.4 3.6l-1.1 1.1M4.7 11.3l-1.1 1.1"></path>      </svg> <span data-theme-label>어둡게</span> </button> </nav> </div> </header> <main id="main-content" class="case-page-main"> <div class="container"> <header class="case-hero"> <p class="print-author">김웅기</p> <p class="case-hero__kicker"> <span>3D 캘리브레이션 · 3축 짐벌 동기화 · 2018 ~ 2021</span>  </p> <h1 class="case-hero__title">보정 장비 없이 카메라 캘리브레이션, 짐벌 동기화</h1> <div class="case-hero__meta" aria-label="사례 개요 정보"> <div class="case-hero__meta-line"> <span class="case-hero__meta-key">소속</span> <span class="case-hero__meta-val"> <strong>4DReplay (포디리플레이코리아)</strong> · 컴퓨터 비전 · 미디어 개발  <span class="case-hero__period">(2016.10 ~ 2021.10)</span> </span> </div> <div class="case-hero__meta-line"> <span class="case-hero__meta-key">역할</span> <span class="case-hero__meta-val">캘리브레이션은 전체 설계·개발. 짐벌은 1차 개발 담당, 2차(Visual Servoing, 2021) 참여.</span> </div> <ul class="stack-chips case-hero__stack" aria-label="사용 기술"> <li class="stack-chip">C/C++</li><li class="stack-chip">OpenCV</li><li class="stack-chip">VTK</li><li class="stack-chip">MFC</li><li class="stack-chip">FFmpeg</li> </ul> </div> </header> <section class="case-summary-section" aria-label="사례 요약"> <ul class="metric-tiles" aria-label="주요 수치"> <li class="metric-tile"> <span class="metric-tile__value metric-tile__value--short"> 서비스 대부분 </span> <span class="metric-tile__meta"> <span class="metric-tile__label">3D 캘리브레이션 적용 범위</span>  </span> </li><li class="metric-tile"> <span class="metric-tile__value metric-tile__value--long"> FIFA 클럽월드컵 2020 </span> <span class="metric-tile__meta"> <span class="metric-tile__label">짐벌 동기화 투입</span>  </span> </li><li class="metric-tile"> <span class="metric-tile__value metric-tile__value--short"> 최우수 사원상 </span> <span class="metric-tile__meta"> <span class="metric-tile__label">2019 · 포디리플레이코리아</span>  </span> </li> </ul> <ol class="step-points" aria-label="핵심 요약"> <li class="step-points__item"> <span class="step-chip step-chip--1"> <span class="step-chip__num" aria-hidden="true"> 1 </span> <strong class="step-chip__label">문제</strong> </span> <p class="step-points__text">촬영지마다 보정 장비를 미리 설치해 영상을 2D로 맞췄습니다. 고정 카메라는 넓게 찍어 확대하므로 화질이 떨어졌습니다.</p> </li><li class="step-points__item"> <span class="step-chip step-chip--2"> <span class="step-chip__num" aria-hidden="true"> 2 </span> <strong class="step-chip__label">한 일</strong> </span> <p class="step-points__text">월드 좌표계에서 카메라들의 위치와 자세를 추정해 다채널 영상을 정합하는 캘리브레이션 시스템을 전체 설계·개발했습니다(2018). 이 포즈로 3축 짐벌 여러 대가 같은 지점을 보도록 맞추는 동기화 모듈, 시뮬레이터, 컨트롤러를 만들었습니다(2019).</p> </li><li class="step-points__item"> <span class="step-chip step-chip--3"> <span class="step-chip__num" aria-hidden="true"> 3 </span> <strong class="step-chip__label">결과</strong> </span> <p class="step-points__text">보정 장비 없이 정합하게 되어 회사 서비스 대부분에 쓰였고, 위치 추적과 AR/MR, 짐벌 프로젝트의 기반이 됐습니다. 짐벌 동기화는 FIFA 클럽월드컵(카타르 2020)에 투입됐습니다.</p> </li> </ol>  <div class="case-visuals"> <figure class="gimbal-demo no-print" data-gimbal-demo> <div class="demo-bar gimbal-demo__bar" data-gd-bar hidden> <span class="demo-bar__tag">DEMO</span> <span class="gimbal-demo__hint" data-gd-hint>경기장 위에 마우스를 올리면 카메라 9대가 그 지점을 보고, 휠을 굴리면 함께 줌합니다</span> <span class="gimbal-demo__status" data-gd-status data-state="locked" aria-hidden="true"> <span class="gimbal-demo__status-dot"></span> <span data-gd-status-text>공 추적 · 9/9 정렬</span> </span> </div> <div class="gimbal-demo__stage"> <div class="gimbal-demo__pane gimbal-demo__pane--map" data-gd-map-stage> <canvas class="gimbal-demo__canvas" data-gd-map aria-hidden="true"></canvas> <svg class="gimbal-demo__fallback" viewBox="0 0 800 580" role="img" aria-label="짐벌 동기화 개념도: 축구장 둘레의 카메라 9대가 경기장 안의 한 지점을 함께 바라보는 조감도" xmlns="http://www.w3.org/2000/svg"> <rect x="137.5" y="120" width="525" height="340" class="gs-pitch"></rect> <g class="gs-line" fill="none"> <rect x="137.5" y="120" width="525" height="340"></rect> <line x1="400" y1="120" x2="400" y2="460"></line> <circle cx="400" cy="290" r="45.75"></circle> <rect x="137.5" y="189.2" width="82.5" height="201.6"></rect> <rect x="580" y="189.2" width="82.5" height="201.6"></rect> <rect x="137.5" y="244.2" width="27.5" height="91.6"></rect> <rect x="635" y="244.2" width="27.5" height="91.6"></rect> </g> <line x1="162.16858441598043" y1="98.48888922025549" x2="485" y2="325" class="gs-sight"></line><line x1="400" y1="40" x2="485" y2="325" class="gs-sight"></line><line x1="637.8314155840196" y1="98.48888922025549" x2="485" y2="325" class="gs-sight"></line><line x1="764.3788686145169" y1="246.58795558326742" x2="485" y2="325" class="gs-sight"></line><line x1="720.4293994002423" y1="415" x2="485" y2="325" class="gs-sight"></line><line x1="526.5474530304975" y1="524.9231551964771" x2="485" y2="325" class="gs-sight"></line><line x1="273.4525469695026" y1="524.9231551964772" x2="485" y2="325" class="gs-sight"></line><line x1="79.57060059975765" y1="415" x2="485" y2="325" class="gs-sight"></line><line x1="35.62113138548307" y1="246.5879555832674" x2="485" y2="325" class="gs-sight"></line> <circle cx="170" cy="290" r="5" class="gs-player gs-player--a"></circle><circle cx="290" cy="398" r="5" class="gs-player gs-player--a"></circle><circle cx="275" cy="326" r="5" class="gs-player gs-player--a"></circle><circle cx="275" cy="254" r="5" class="gs-player gs-player--a"></circle><circle cx="290" cy="182" r="5" class="gs-player gs-player--a"></circle><circle cx="385" cy="411.5" r="5" class="gs-player gs-player--a"></circle><circle cx="370" cy="330.5" r="5" class="gs-player gs-player--a"></circle><circle cx="370" cy="249.5" r="5" class="gs-player gs-player--a"></circle><circle cx="385" cy="168.5" r="5" class="gs-player gs-player--a"></circle><circle cx="485" cy="339.5" r="5" class="gs-player gs-player--a"></circle><circle cx="485" cy="240.5" r="5" class="gs-player gs-player--a"></circle><circle cx="630" cy="290" r="5" class="gs-player gs-player--b"></circle><circle cx="545" cy="182" r="5" class="gs-player gs-player--b"></circle><circle cx="560" cy="254" r="5" class="gs-player gs-player--b"></circle><circle cx="560" cy="326" r="5" class="gs-player gs-player--b"></circle><circle cx="545" cy="398" r="5" class="gs-player gs-player--b"></circle><circle cx="450" cy="168.5" r="5" class="gs-player gs-player--b"></circle><circle cx="465" cy="249.5" r="5" class="gs-player gs-player--b"></circle><circle cx="465" cy="330.5" r="5" class="gs-player gs-player--b"></circle><circle cx="450" cy="411.5" r="5" class="gs-player gs-player--b"></circle><circle cx="350" cy="240.5" r="5" class="gs-player gs-player--b"></circle><circle cx="350" cy="339.5" r="5" class="gs-player gs-player--b"></circle> <circle cx="485" cy="325" r="14" class="gs-target" fill="none"></circle> <circle cx="491" cy="328" r="4" class="gs-ball"></circle> <g> <g transform="translate(162.16858441598043, 98.48888922025549) rotate(35.1)"> <rect x="-9" y="-6" width="15" height="12" rx="3" class="gs-cam"></rect> <rect x="6" y="-3.5" width="5" height="7" rx="1.5" class="gs-cam"></rect> </g> <text x="145.81222245094253" y="89.31811007592765" text-anchor="middle" class="gs-label"> 1 </text> </g><g> <g transform="translate(400, 40) rotate(73.4)"> <rect x="-9" y="-6" width="15" height="12" rx="3" class="gs-cam"></rect> <rect x="6" y="-3.5" width="5" height="7" rx="1.5" class="gs-cam"></rect> </g> <text x="400" y="23" text-anchor="middle" class="gs-label"> 2 </text> </g><g> <g transform="translate(637.8314155840196, 98.48888922025549) rotate(124.0)"> <rect x="-9" y="-6" width="15" height="12" rx="3" class="gs-cam"></rect> <rect x="6" y="-3.5" width="5" height="7" rx="1.5" class="gs-cam"></rect> </g> <text x="654.1877775490575" y="89.31811007592765" text-anchor="middle" class="gs-label"> 3 </text> </g><g> <g transform="translate(764.3788686145169, 246.58795558326742) rotate(164.3)"> <rect x="-9" y="-6" width="15" height="12" rx="3" class="gs-cam"></rect> <rect x="6" y="-3.5" width="5" height="7" rx="1.5" class="gs-cam"></rect> </g> <text x="785.2313965232701" y="248.10358849793673" text-anchor="middle" class="gs-label"> 4 </text> </g><g> <g transform="translate(720.4293994002423, 415) rotate(-159.1)"> <rect x="-9" y="-6" width="15" height="12" rx="3" class="gs-cam"></rect> <rect x="6" y="-3.5" width="5" height="7" rx="1.5" class="gs-cam"></rect> </g> <text x="739.9934725594769" y="426.6319749357632" text-anchor="middle" class="gs-label"> 5 </text> </g><g> <g transform="translate(526.5474530304975, 524.9231551964771) rotate(-101.7)"> <rect x="-9" y="-6" width="15" height="12" rx="3" class="gs-cam"></rect> <rect x="6" y="-3.5" width="5" height="7" rx="1.5" class="gs-cam"></rect> </g> <text x="536.5066222097996" y="547.4113933293561" text-anchor="middle" class="gs-label"> 6 </text> </g><g> <g transform="translate(273.4525469695026, 524.9231551964772) rotate(-43.4)"> <rect x="-9" y="-6" width="15" height="12" rx="3" class="gs-cam"></rect> <rect x="6" y="-3.5" width="5" height="7" rx="1.5" class="gs-cam"></rect> </g> <text x="263.4933777902005" y="547.4113933293561" text-anchor="middle" class="gs-label"> 7 </text> </g><g> <g transform="translate(79.57060059975765, 415) rotate(-12.5)"> <rect x="-9" y="-6" width="15" height="12" rx="3" class="gs-cam"></rect> <rect x="6" y="-3.5" width="5" height="7" rx="1.5" class="gs-cam"></rect> </g> <text x="60.00652744052309" y="426.6319749357632" text-anchor="middle" class="gs-label"> 8 </text> </g><g> <g transform="translate(35.62113138548307, 246.5879555832674) rotate(9.9)"> <rect x="-9" y="-6" width="15" height="12" rx="3" class="gs-cam"></rect> <rect x="6" y="-3.5" width="5" height="7" rx="1.5" class="gs-cam"></rect> </g> <text x="14.768603476729936" y="248.1035884979367" text-anchor="middle" class="gs-label"> 9 </text> </g> </svg> </div> <div class="gimbal-demo__pane gimbal-demo__pane--views" data-gd-views-stage aria-hidden="true"> <canvas class="gimbal-demo__canvas" data-gd-views></canvas> </div> </div> <figcaption class="demo-caption"> <strong>그림 1.</strong> 짐벌 동기화의 원리를 단순화한 개념도입니다(실제 경기나 장비의 데이터가 아님). 캘리브레이션으로 카메라 위치를 알고 있으므로, 목표 지점 하나를 정하면 카메라마다 팬·틸트 각을 계산해 같은 곳을 보게 할 수 있습니다. 조감도에는 카메라 9대와 선수들이, 9분할 화면에는 각 카메라가 보는 장면이 나옵니다.<span data-gd-js-note hidden>  경기장 위에 마우스를 올리면(터치 화면에서는 누르면) 9대가 그 지점을 보고, 휠을 굴리면
+      함께 줌합니다(줌은 데모에서 더한 기능). 벗어나면 다시 공을 따라갑니다.</span> <span class="demo-caption__note">실제 영상은 회사 정책과 라이선스 문제로 싣지 못했습니다.</span> </figcaption> </figure> <script>(function(){const GEOM = {"pitchL":105,"pitchW":68,"viewHalfX":80,"viewHalfY":58,"ringA":74,"ringB":50,"camCount":9,"camStartDeg":130,"camHeight":14};
+
+  (function () {
+    var DEG = Math.PI / 180;
+    var TAU = Math.PI * 2;
+    var L = GEOM.pitchL;
+    var W = GEOM.pitchW;
+    var HL = L / 2;
+    var HW = W / 2;
+    var VX = GEOM.viewHalfX;
+    var VY = GEOM.viewHalfY;
+    var CAM_COUNT = GEOM.camCount;
+
+    /* 짐벌과 화면 규칙 */
+    var AIM_Z = 0.9; // 목표 지점의 높이(m): 선수 허리쯤이 화면 가운데에 오게 한다
+    var PAN_RATE = 110 * DEG; // 짐벌 팬 최대 속도(초당)
+    var TILT_RATE = 70 * DEG; // 짐벌 틸트 최대 속도(초당)
+    var GAIN = 6.5; // 목표 각에 다가가는 빠르기(1/초)
+    var LOCK_TOL = 1.0 * DEG; // 팬·틸트 오차가 이 안이면 정렬된 것으로 본다
+    var ZOOM_MATCH = true; // true: 거리에 맞춰 화각을 바꿔, 9개 화면이 목표 주변을 같은 크기로 담는다
+    var FRAME_W = 18; // 처음에 화면 가로에 담는 폭(m). 마우스 휠로 FRAME_MIN~FRAME_MAX 사이에서 바뀐다
+    var FRAME_MIN = 8; // 휠로 가장 당겼을 때 담는 폭(m)
+    var FRAME_MAX = 36; // 휠로 가장 넓혔을 때 담는 폭(m)
+    var WHEEL_STEP = 0.0018; // 휠 한 눈금(deltaY 100)에 폭이 약 20% 바뀐다
+    var WHEEL_PINCH = 0.012; // 트랙패드에서 두 손가락을 벌리거나 오므릴 때(ctrl+휠)
+    var WHEEL_GRACE = 350; // 페이지를 굴리던 휠이 조감도 위를 지나갈 때 가로채지 않는 시간(ms)
+    var FIXED_HFOV = 24 * DEG; // ZOOM_MATCH가 false일 때, 줌 1배의 화각
+    var HFOV_MIN = 3 * DEG;
+    var HFOV_MAX = 84 * DEG;
+    var ZOOM_RATE = 1.8; // 화각이 바뀌는 최대 빠르기(로그 비율/초)
+    var MOUSE_HOLD = 1.2; // 마우스가 경기장을 벗어난 뒤 공 추적으로 돌아가기까지(초)
+    var TOUCH_HOLD = 5; // 터치로 찍은 지점을 유지하는 시간(초)
+    var BALL_FOLLOW = 3.2; // 공 추적 때 목표가 공을 따라가는 빠르기(1/초)
+    var PRE_ROLL = 7; // 처음 보일 때 경기가 진행 중인 모습이 되도록 미리 돌리는 시간(초)
+    var PLAYER_H = 1.82;
+    var NEAR = 1.0; // 카메라 앞 이 거리보다 가까운 것은 그리지 않는다(m)
+
+    /* 선수 배치: [역할, 앞뒤(자기 골 −, 상대 골 +), 좌우] — 4-4-2 */
+    var FORMATION = [
+      ['gk', -47, 0],
+      ['df', -31, -24],
+      ['df', -34, -8],
+      ['df', -34, 8],
+      ['df', -31, 24],
+      ['mf', -12, -27],
+      ['mf', -15, -9],
+      ['mf', -15, 9],
+      ['mf', -12, 27],
+      ['fw', 8, -11],
+      ['fw', 8, 11],
+    ];
+
+    /* 카메라 화면(영상처럼 보이게 테마와 상관없이 같은 색) */
+    var VID = {
+      stand: '#1B242B',
+      apron: '#2E5E43',
+      pitchA: '#3E9A5E',
+      pitchB: '#47A567',
+      line: 'rgba(255, 255, 255, 0.88)',
+      teamA: '#7B6CFF',
+      teamAShorts: '#2A2466',
+      teamB: '#F4F6F8',
+      teamBShorts: '#22303A',
+      gkA: '#24E8C4',
+      gkB: '#FFD23F',
+      skin: '#F0CFAE',
+      ball: '#FFB020',
+      shadow: 'rgba(0, 0, 0, 0.26)',
+      ring: 'rgba(52, 210, 240, 0.95)',
+      labelBg: 'rgba(8, 13, 17, 0.62)',
+      labelFg: '#FFFFFF',
+      locked: '#18D98B',
+      moving: '#FFA448',
+    };
+
+    var LIGHT = {
+      pitchA: '#DCEFE3',
+      pitchB: '#D1E9DA',
+      pitchLine: 'rgba(30, 110, 76, 0.55)',
+      goal: 'rgba(70, 82, 89, 0.75)',
+      wedge: 'rgba(30, 200, 232, 0.07)',
+      sightLocked: 'rgba(5, 170, 108, 0.8)',
+      sightMoving: 'rgba(108, 92, 245, 0.8)',
+      camBody: '#0B1215',
+      camLabel: '#465259',
+      teamA: '#6C5CF5',
+      teamB: '#FFFFFF',
+      gkA: '#12C9A6',
+      gkB: '#F2B90F',
+      playerStroke: 'rgba(11, 18, 21, 0.78)',
+      ball: '#FF9F1C',
+      targetRgb: '14, 140, 180',
+    };
+    var DARK = {
+      pitchA: '#163027',
+      pitchB: '#1A392E',
+      pitchLine: 'rgba(170, 225, 200, 0.5)',
+      goal: 'rgba(174, 187, 197, 0.75)',
+      wedge: 'rgba(52, 210, 240, 0.08)',
+      sightLocked: 'rgba(24, 217, 139, 0.85)',
+      sightMoving: 'rgba(150, 138, 255, 0.9)',
+      camBody: '#EDF3F7',
+      camLabel: '#AEBBC5',
+      teamA: '#9A8FFF',
+      teamB: '#FFFFFF',
+      gkA: '#24E8C4',
+      gkB: '#FFD23F',
+      playerStroke: 'rgba(8, 13, 17, 0.85)',
+      ball: '#FFB347',
+      targetRgb: '52, 210, 240',
+    };
+
+    function clamp(v, lo, hi) {
+      return v < lo ? lo : v > hi ? hi : v;
+    }
+
+    function wrapAngle(a) {
+      while (a > Math.PI) a -= TAU;
+      while (a < -Math.PI) a += TAU;
+      return a;
+    }
+
+    function arcPts(cx, cy, r, degA, degB, n) {
+      var pts = [];
+      for (var i = 0; i <= n; i++) {
+        var a = (degA + ((degB - degA) * i) / n) * DEG;
+        pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+      }
+      return pts;
+    }
+
+    /* 경기장 선(바닥 위의 꺾은선 묶음) */
+    function buildLines() {
+      var out = [];
+      out.push([
+        [-HL, -HW],
+        [HL, -HW],
+        [HL, HW],
+        [-HL, HW],
+        [-HL, -HW],
+      ]);
+      out.push([
+        [0, -HW],
+        [0, HW],
+      ]);
+      out.push(arcPts(0, 0, 9.15, 0, 360, 40));
+      out.push(arcPts(0, 0, 0.35, 0, 360, 8));
+      for (var s = -1; s <= 1; s += 2) {
+        var gx = s * HL;
+        out.push([
+          [gx, -20.16],
+          [gx - s * 16.5, -20.16],
+          [gx - s * 16.5, 20.16],
+          [gx, 20.16],
+        ]);
+        out.push([
+          [gx, -9.16],
+          [gx - s * 5.5, -9.16],
+          [gx - s * 5.5, 9.16],
+          [gx, 9.16],
+        ]);
+        var px = gx - s * 11;
+        out.push(arcPts(px, 0, 0.3, 0, 360, 8));
+        out.push(arcPts(px, 0, 9.15, s > 0 ? 127 : -53, s > 0 ? 233 : 53, 14));
+      }
+      return out;
+    }
+
+    var LINES = buildLines();
+    var APRON = [-HL - 46, -HW - 42, HL + 46, -HW - 42, HL + 46, HW + 42, -HL - 46, HW + 42];
+    var PITCH = [-HL, -HW, HL, -HW, HL, HW, -HL, HW];
+    var STRIPES = 14;
+    var STRIPE_QUADS = [];
+    for (var si = 1; si < STRIPES; si += 2) {
+      var stripeX = -HL + (si * L) / STRIPES;
+      STRIPE_QUADS.push([stripeX, -HW, stripeX + L / STRIPES, -HW, stripeX + L / STRIPES, HW, stripeX, HW]);
+    }
+
+    function init(figure) {
+      try {
+        var mapStage = figure.querySelector('[data-gd-map-stage]');
+        var mapCanvas = figure.querySelector('[data-gd-map]');
+        var viewsCanvas = figure.querySelector('[data-gd-views]');
+        if (!mapStage || !mapCanvas || !viewsCanvas) return;
+        if (typeof mapCanvas.getContext !== 'function') return;
+        var cm = mapCanvas.getContext('2d');
+        var cv = viewsCanvas.getContext('2d');
+        if (!cm || !cv) return;
+
+        var barEl = figure.querySelector('[data-gd-bar]');
+        var hintEl = figure.querySelector('[data-gd-hint]');
+        var statusEl = figure.querySelector('[data-gd-status]');
+        var statusTextEl = figure.querySelector('[data-gd-status-text]');
+        var jsNoteEl = figure.querySelector('[data-gd-js-note]');
+
+        var reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var coarseQuery = window.matchMedia('(pointer: coarse)');
+
+        var palette = LIGHT;
+        var monoFont = 'ui-monospace, Menlo, Consolas, monospace';
+
+        function readPalette() {
+          var theme = document.documentElement.dataset.theme;
+          var isDark =
+            theme === 'dark' ||
+            (theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          palette = isDark ? DARK : LIGHT;
+          if (typeof window.getComputedStyle === 'function') {
+            var f = window.getComputedStyle(figure).getPropertyValue('--font-mono');
+            if (f && f.trim()) monoFont = f.trim();
+          }
+        }
+
+        /* ---------- 난수(같은 씨앗이면 같은 경기) ---------- */
+
+        var seed = 20190607;
+        function rnd() {
+          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+          return seed / 4294967296;
+        }
+
+        /* ---------- 카메라(짐벌) ---------- */
+
+        var cams = [];
+        for (var k = 0; k < CAM_COUNT; k++) {
+          var th = (GEOM.camStartDeg - (360 / CAM_COUNT) * k) * DEG;
+          var camX = GEOM.ringA * Math.cos(th);
+          var camY = GEOM.ringB * Math.sin(th);
+          var home = Math.atan2(-camY, -camX);
+          cams.push({
+            x: camX,
+            y: camY,
+            z: GEOM.camHeight,
+            home: home, // 경기장 가운데를 보는 방향. 화면에 적는 팬 각의 기준이다.
+            pan: home,
+            tilt: -0.2,
+            hfov: FIXED_HFOV,
+            wantPan: home, // 바로 앞 순간의 목표 각(목표가 움직인 만큼을 알기 위해 기억한다)
+            wantTilt: -0.2,
+            wantZoom: Math.log(FIXED_HFOV),
+            locked: true,
+          });
+        }
+
+        var target = { x: 0, y: 0 };
+        var mode = 'auto'; // auto: 공 추적, manual: 마우스·터치가 가리킨 지점
+        var hovering = false;
+        var holdLeft = 0;
+        var frameW = FRAME_W; // 지금 화면 가로에 담는 폭(m). 휠로 바뀌고, 9대가 함께 따라온다
+        var pulse = 0;
+
+        /* 카메라 위치에서 목표를 보려면 필요한 팬·틸트·화각 */
+        var want = { pan: 0, tilt: 0, hfov: 0 };
+        function aimAt(cam) {
+          var dx = target.x - cam.x;
+          var dy = target.y - cam.y;
+          var dxy = Math.sqrt(dx * dx + dy * dy);
+          var dz = cam.z - AIM_Z;
+          var dist = Math.sqrt(dxy * dxy + dz * dz);
+          want.pan = Math.atan2(dy, dx);
+          want.tilt = -Math.atan2(dz, dxy);
+          want.hfov = clamp(
+            ZOOM_MATCH ? 2 * Math.atan(frameW / 2 / dist) : (FIXED_HFOV * frameW) / FRAME_W,
+            HFOV_MIN,
+            HFOV_MAX,
+          );
+        }
+
+        function snapCams() {
+          for (var i = 0; i < cams.length; i++) {
+            aimAt(cams[i]);
+            cams[i].pan = want.pan;
+            cams[i].tilt = want.tilt;
+            cams[i].hfov = want.hfov;
+            cams[i].wantPan = want.pan;
+            cams[i].wantTilt = want.tilt;
+            cams[i].wantZoom = Math.log(want.hfov);
+            cams[i].locked = true;
+          }
+        }
+
+        /*
+         * 짐벌 한 걸음: 목표 각이 이번에 움직인 만큼(ff)은 그대로 따라가고, 남은 오차는 GAIN으로 줄인다.
+         * 그래서 천천히 움직이는 목표는 뒤처지지 않고 따라가고, 멀리 건너뛴 목표는 최대 속도로 돌아간다.
+         */
+        function updateCams(dt) {
+          var a = 1 - Math.exp(-GAIN * dt);
+          for (var i = 0; i < cams.length; i++) {
+            var cam = cams[i];
+            aimAt(cam);
+            var fp = wrapAngle(want.pan - cam.wantPan);
+            var ep = wrapAngle(want.pan - cam.pan);
+            cam.pan = wrapAngle(
+              cam.pan + clamp(fp + (ep - fp) * a, -PAN_RATE * dt, PAN_RATE * dt),
+            );
+            var ft = want.tilt - cam.wantTilt;
+            var et = want.tilt - cam.tilt;
+            cam.tilt += clamp(ft + (et - ft) * a, -TILT_RATE * dt, TILT_RATE * dt);
+            var wz = Math.log(want.hfov);
+            var fz = wz - cam.wantZoom;
+            var ez = wz - Math.log(cam.hfov);
+            cam.hfov *= Math.exp(clamp(fz + (ez - fz) * a, -ZOOM_RATE * dt, ZOOM_RATE * dt));
+            cam.wantPan = want.pan;
+            cam.wantTilt = want.tilt;
+            cam.wantZoom = wz;
+            cam.locked =
+              Math.abs(wrapAngle(want.pan - cam.pan)) < LOCK_TOL &&
+              Math.abs(want.tilt - cam.tilt) < LOCK_TOL;
+          }
+        }
+
+        function updateTarget(dt) {
+          if (mode === 'manual' && !hovering) {
+            holdLeft -= dt;
+            if (holdLeft <= 0) mode = 'auto';
+          }
+          if (mode === 'auto') {
+            var a = 1 - Math.exp(-BALL_FOLLOW * dt);
+            target.x += (ball.x - target.x) * a;
+            target.y += (ball.y - target.y) * a;
+          }
+          pulse += dt;
+        }
+
+        /* ---------- 경기(선수와 공) ---------- */
+
+        var players = [];
+        var ball = {
+          x: 0,
+          y: 0,
+          vx: 0,
+          vy: 0,
+          holder: -1, // 공을 가진 선수(없으면 -1)
+          team: 0, // 공을 가진(마지막으로 가졌던) 팀
+          state: 'dead', // held: 선수가 가짐, free: 굴러감, dead: 다시 시작을 기다림
+          shot: false,
+          receiver: -1,
+          ignore: -1,
+          ignoreT: 0,
+          dead: 0,
+          taker: 0,
+          kickoff: false,
+        };
+        var simTime = 0;
+        var tackleCool = 0;
+        var holdTime = 0;
+        var stall = { x: 0, y: 0, t: 0 };
+        var stats = { goals: 0, passes: 0, steals: 0, restarts: 0, stalls: 0 };
+        var tmp = { x: 0, y: 0 };
+
+        function distTo(p, x, y) {
+          var dx = p.x - x;
+          var dy = p.y - y;
+          return Math.sqrt(dx * dx + dy * dy);
+        }
+
+        function nearestOf(team, x, y, allowGk, skip) {
+          var best = -1;
+          var bestD = 1e9;
+          for (var j = team * 11; j < team * 11 + 11; j++) {
+            if (j === skip) continue;
+            if (!allowGk && players[j].role === 'gk') continue;
+            var d = distTo(players[j], x, y);
+            if (d < bestD) {
+              bestD = d;
+              best = j;
+            }
+          }
+          return best;
+        }
+
+        function give(j) {
+          ball.holder = j;
+          ball.state = 'held';
+          ball.team = players[j].team;
+          ball.shot = false;
+          ball.receiver = -1;
+          ball.kickoff = false;
+          holdTime = 0;
+          players[j].decide = 0.6 + rnd() * 1.6;
+        }
+
+        function release(j, vx, vy) {
+          var h = players[j];
+          ball.x = h.x + Math.cos(h.face) * 0.8;
+          ball.y = h.y + Math.sin(h.face) * 0.8;
+          ball.vx = vx;
+          ball.vy = vy;
+          ball.holder = -1;
+          ball.state = 'free';
+          ball.team = h.team;
+          ball.ignore = j;
+          ball.ignoreT = 0.35;
+          ball.shot = false;
+          ball.receiver = -1;
+        }
+
+        function startKickoff(team) {
+          ball.x = 0;
+          ball.y = 0;
+          ball.vx = 0;
+          ball.vy = 0;
+          ball.holder = -1;
+          ball.state = 'dead';
+          ball.dead = 2.2;
+          ball.kickoff = true;
+          ball.team = team;
+          ball.shot = false;
+          ball.receiver = -1;
+          ball.taker = team * 11 + 9;
+        }
+
+        /* 공이 나갔을 때: 그 자리에서 team이 다시 시작한다 */
+        function startRestart(x, y, team, taker) {
+          ball.x = clamp(x, -HL + 1, HL - 1);
+          ball.y = clamp(y, -HW + 1, HW - 1);
+          ball.vx = 0;
+          ball.vy = 0;
+          ball.holder = -1;
+          ball.state = 'dead';
+          ball.dead = 1.0;
+          ball.kickoff = false;
+          ball.team = team;
+          ball.shot = false;
+          ball.receiver = -1;
+          ball.taker = taker >= 0 ? taker : nearestOf(team, ball.x, ball.y, false, -1);
+          stats.restarts++;
+        }
+
+        function seedSim() {
+          seed = 20190607;
+          players = [];
+          for (var team = 0; team < 2; team++) {
+            var dir = team === 0 ? 1 : -1;
+            for (var i = 0; i < FORMATION.length; i++) {
+              var f = FORMATION[i];
+              players.push({
+                team: team,
+                role: f[0],
+                bu: f[1],
+                bv: f[2],
+                x: Math.min(f[1], -2.5) * dir,
+                y: f[2] * dir,
+                vx: 0,
+                vy: 0,
+                face: team === 0 ? 0 : Math.PI,
+                f1: 0.25 + rnd() * 0.3,
+                f2: 0.2 + rnd() * 0.3,
+                p1: rnd() * TAU,
+                p2: rnd() * TAU,
+                stride: rnd() * TAU,
+                decide: 0,
+              });
+            }
+          }
+          simTime = 0;
+          tackleCool = 0;
+          holdTime = 0;
+          stall.t = 0;
+          stats.goals = stats.passes = stats.steals = stats.restarts = stats.stalls = 0;
+          startKickoff(0);
+          ball.dead = 0.4;
+          for (var n = 0; n < PRE_ROLL * 60; n++) updateSim(1 / 60);
+          target.x = ball.x;
+          target.y = ball.y;
+          snapCams();
+        }
+
+        /* 선수가 서려는 자리: 대형을 공 쪽으로 밀고, 공을 가진 팀은 올라가고 아닌 팀은 내려선다 */
+        function homeOf(p, out) {
+          var dir = p.team === 0 ? 1 : -1;
+          var bu = ball.x * dir;
+          var bv = ball.y * dir;
+          var u;
+          var v;
+          if (ball.kickoff) {
+            u = Math.min(p.bu, -2.5);
+            v = p.bv;
+          } else if (p.role === 'gk') {
+            u = -47 + clamp((bu + 30) * 0.06, -1.5, 3.5);
+            v = clamp(bv * 0.22, -5, 5);
+          } else {
+            u = clamp(p.bu + bu * 0.52 + (ball.team === p.team ? 7 : -5), -48, 48);
+            v = clamp(p.bv * 0.9 + bv * 0.3, -32, 32);
+          }
+          if (p.role !== 'gk') {
+            u += Math.sin(simTime * p.f1 + p.p1) * 2.0;
+            v += Math.cos(simTime * p.f2 + p.p2) * 2.0;
+          }
+          out.x = u * dir;
+          out.y = v * dir;
+        }
+
+        function moveToward(p, tx, ty, maxSpeed, dt) {
+          var dx = tx - p.x;
+          var dy = ty - p.y;
+          var d = Math.sqrt(dx * dx + dy * dy);
+          var sp = Math.min(maxSpeed, d * 1.8);
+          var wx = d > 0.001 ? (dx / d) * sp : 0;
+          var wy = d > 0.001 ? (dy / d) * sp : 0;
+          var ax = wx - p.vx;
+          var ay = wy - p.vy;
+          var am = Math.sqrt(ax * ax + ay * ay);
+          var amax = 10 * dt;
+          if (am > amax) {
+            ax *= amax / am;
+            ay *= amax / am;
+          }
+          p.vx += ax;
+          p.vy += ay;
+          p.x = clamp(p.x + p.vx * dt, -HL - 1.5, HL + 1.5);
+          p.y = clamp(p.y + p.vy * dt, -HW - 1.5, HW + 1.5);
+          var v = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+          if (v > 0.5) p.face = Math.atan2(p.vy, p.vx);
+          p.stride += v * dt * 3.2;
+        }
+
+        function nearestOppDist(team, x, y) {
+          var o = nearestOf(1 - team, x, y, true, -1);
+          return distTo(players[o], x, y);
+        }
+
+        /* 패스 길(h에서 m까지)에 가장 가까운 상대까지의 거리 */
+        function laneClearance(h, m) {
+          var ax = m.x - h.x;
+          var ay = m.y - h.y;
+          var len2 = ax * ax + ay * ay || 1;
+          var best = 1e9;
+          var opp = 1 - h.team;
+          for (var j = opp * 11; j < opp * 11 + 11; j++) {
+            var o = players[j];
+            var t = clamp(((o.x - h.x) * ax + (o.y - h.y) * ay) / len2, 0, 1);
+            var d = distTo(o, h.x + ax * t, h.y + ay * t);
+            if (d < best) best = d;
+          }
+          return best;
+        }
+
+        function pickReceiver(hi) {
+          var h = players[hi];
+          var dir = h.team === 0 ? 1 : -1;
+          var best = -1;
+          var bestScore = -1e9;
+          for (var j = h.team * 11; j < h.team * 11 + 11; j++) {
+            if (j === hi) continue;
+            var m = players[j];
+            if (m.role === 'gk') continue;
+            var dx = m.x - h.x;
+            var dy = m.y - h.y;
+            var d = Math.sqrt(dx * dx + dy * dy);
+            if (d < 6 || d > 40) continue;
+            var lane = laneClearance(h, m);
+            if (lane < 1.6) continue;
+            var open = nearestOppDist(h.team, m.x, m.y);
+            var score =
+              dx * dir * 0.8 +
+              Math.min(open, 12) * 1.2 +
+              Math.min(lane, 6) -
+              Math.abs(d - 17) * 0.3 +
+              rnd() * 9;
+            if (score > bestScore) {
+              bestScore = score;
+              best = j;
+            }
+          }
+          return best;
+        }
+
+        function passTo(hi, ri) {
+          var h = players[hi];
+          var m = players[ri];
+          var dx = m.x - h.x;
+          var dy = m.y - h.y;
+          var d = Math.sqrt(dx * dx + dy * dy);
+          var sp = clamp(11 + d * 0.38, 12.5, 22);
+          var t = d / sp;
+          var ax = clamp(m.x + m.vx * t * 0.8, -HL + 1.5, HL - 1.5);
+          var ay = clamp(m.y + m.vy * t * 0.8, -HW + 1.5, HW - 1.5);
+          dx = ax - h.x;
+          dy = ay - h.y;
+          d = Math.sqrt(dx * dx + dy * dy) || 1;
+          release(hi, (dx / d) * sp, (dy / d) * sp);
+          ball.receiver = ri;
+          stats.passes++;
+        }
+
+        function shoot(hi) {
+          var h = players[hi];
+          var dir = h.team === 0 ? 1 : -1;
+          var ty = (rnd() * 2 - 1) * 4.6; // 골문(±3.66m)보다 조금 넓게 겨눠 가끔 빗나간다
+          var dx = dir * (HL + 2) - h.x;
+          var dy = ty - h.y;
+          var d = Math.sqrt(dx * dx + dy * dy) || 1;
+          release(hi, (dx / d) * 25, (dy / d) * 25);
+          ball.shot = true;
+        }
+
+        function clearBall(hi) {
+          var h = players[hi];
+          var dir = h.team === 0 ? 1 : -1;
+          var a = (rnd() * 2 - 1) * 0.6;
+          release(hi, Math.cos(a) * dir * 19, Math.sin(a) * 19);
+        }
+
+        function carrierDecision(hi, dt) {
+          var h = players[hi];
+          var dir = h.team === 0 ? 1 : -1;
+          h.decide -= dt;
+          var pressured = nearestOppDist(h.team, h.x, h.y) < 3.0;
+          var gdx = dir * HL - h.x;
+          var goalDist = Math.sqrt(gdx * gdx + h.y * h.y);
+          if (
+            h.role !== 'gk' &&
+            goalDist < 23 &&
+            Math.abs(h.y) < 17 &&
+            (h.decide <= 0 || pressured)
+          ) {
+            shoot(hi);
+            return;
+          }
+          if (h.decide <= 0 || (pressured && rnd() < 2.5 * dt) || holdTime > 4.5) {
+            var r = pickReceiver(hi);
+            if (r >= 0) passTo(hi, r);
+            else if (holdTime > 4.5 || pressured) clearBall(hi);
+            else h.decide = 0.5;
+          }
+        }
+
+        function tryTackle(dt) {
+          if (tackleCool > 0) return;
+          var h = players[ball.holder];
+          if (h.role === 'gk') return;
+          var opp = 1 - h.team;
+          for (var j = opp * 11; j < opp * 11 + 11; j++) {
+            if (distTo(players[j], ball.x, ball.y) < 1.25 && rnd() < 2.4 * dt) {
+              give(j);
+              players[j].decide = 0.5 + rnd();
+              tackleCool = 1.0;
+              stats.steals++;
+              return;
+            }
+          }
+        }
+
+        function resolveFreeBall() {
+          if (Math.abs(ball.x) > HL) {
+            var side = ball.x > 0 ? 1 : -1;
+            var defTeam = side > 0 ? 1 : 0; // 그 골을 지키는 팀
+            if (Math.abs(ball.y) < 3.66) {
+              stats.goals++;
+              startKickoff(defTeam);
+            } else {
+              startRestart(side * (HL - 6), clamp(ball.y * 0.3, -8, 8), defTeam, defTeam * 11);
+            }
+            return;
+          }
+          if (Math.abs(ball.y) > HW) {
+            startRestart(ball.x, ball.y, 1 - ball.team, -1);
+            return;
+          }
+          var best = -1;
+          var bestD = 1e9;
+          for (var j = 0; j < players.length; j++) {
+            if (j === ball.ignore && ball.ignoreT > 0) continue;
+            var p = players[j];
+            var reach = j === ball.receiver ? 1.6 : 1.35;
+            if (ball.shot) {
+              if (p.team === ball.team) continue;
+              reach = p.role === 'gk' ? 1.9 : 0.9;
+            }
+            var d = distTo(p, ball.x, ball.y);
+            if (d < reach && d < bestD) {
+              bestD = d;
+              best = j;
+            }
+          }
+          if (best >= 0) {
+            var wasShot = ball.shot;
+            give(best);
+            if (wasShot && players[best].role === 'gk') players[best].decide = 1.0 + rnd() * 0.6;
+          }
+        }
+
+        function movePlayers(dt) {
+          var presser = -1;
+          var cover = -1;
+          var chase0 = -1;
+          var chase1 = -1;
+          var fx = ball.x + ball.vx * 0.35;
+          var fy = ball.y + ball.vy * 0.35;
+          if (ball.state === 'held') {
+            var defTeam = 1 - ball.team;
+            presser = nearestOf(defTeam, ball.x, ball.y, false, -1);
+            cover = nearestOf(defTeam, ball.x, ball.y, false, presser);
+          } else if (ball.state === 'free' && !ball.shot) {
+            chase0 = nearestOf(0, fx, fy, false, -1);
+            chase1 = nearestOf(1, fx, fy, false, -1);
+          }
+
+          for (var j = 0; j < players.length; j++) {
+            var p = players[j];
+            var dir = p.team === 0 ? 1 : -1;
+            var sp = 4.6;
+            homeOf(p, tmp);
+            var tx = tmp.x;
+            var ty = tmp.y;
+
+            if (ball.state === 'dead') {
+              if (j === ball.taker) {
+                tx = ball.x;
+                ty = ball.y;
+                sp = 6.4;
+              }
+            } else if (j === ball.holder) {
+              if (p.role === 'gk') {
+                tx = p.x;
+                ty = p.y;
+              } else {
+                /* 드리블: 상대 골 쪽으로 가되 가까운 상대는 옆으로 비킨다 */
+                var gx = dir * (HL - 8) - p.x;
+                var gy = p.y * 0.55 - p.y;
+                var gd = Math.sqrt(gx * gx + gy * gy) || 1;
+                tx = p.x + (gx / gd) * 9;
+                ty = p.y + (gy / gd) * 9;
+                var oi = nearestOf(1 - p.team, p.x, p.y, true, -1);
+                var od = distTo(players[oi], p.x, p.y);
+                if (od < 6) ty += (p.y - players[oi].y >= 0 ? 1 : -1) * (6 - od) * 1.6;
+                tx = clamp(tx, -HL + 2, HL - 2);
+                ty = clamp(ty, -HW + 2, HW - 2);
+                sp = 5.4;
+              }
+            } else if (ball.state === 'held') {
+              if (j === presser) {
+                tx = ball.x;
+                ty = ball.y;
+                sp = 6.6;
+              } else if (j === cover) {
+                /* 공과 자기 골 사이를 막는다 */
+                var ox = -dir * HL - ball.x;
+                var oy = -ball.y;
+                var odist = Math.sqrt(ox * ox + oy * oy) || 1;
+                tx = ball.x + (ox / odist) * 6;
+                ty = ball.y + (oy / odist) * 6;
+                sp = 6.0;
+              }
+            } else if (ball.shot) {
+              if (p.role === 'gk' && p.team !== ball.team) {
+                /* 골라인 앞에서 공이 올 자리로 */
+                var lineX = -dir * (HL - 1.2);
+                var tt = Math.abs(ball.vx) > 0.1 ? (lineX - ball.x) / ball.vx : 0;
+                tx = lineX;
+                ty = clamp(ball.y + ball.vy * Math.max(0, tt), -3.4, 3.4);
+                sp = 7.5;
+              }
+            } else if (j === ball.receiver || j === chase0 || j === chase1) {
+              tx = fx;
+              ty = fy;
+              sp = 6.8;
+            }
+
+            moveToward(p, tx, ty, sp, dt);
+          }
+
+          /* 서로 겹치지 않게 살짝 밀어낸다 */
+          for (var a = 0; a < players.length; a++) {
+            for (var b = a + 1; b < players.length; b++) {
+              var pa = players[a];
+              var pb = players[b];
+              var dx = pb.x - pa.x;
+              var dy = pb.y - pa.y;
+              var d2 = dx * dx + dy * dy;
+              if (d2 < 1.0 && d2 > 1e-6) {
+                var d = Math.sqrt(d2);
+                var push = (1.0 - d) * 0.5;
+                pa.x -= (dx / d) * push;
+                pa.y -= (dy / d) * push;
+                pb.x += (dx / d) * push;
+                pb.y += (dy / d) * push;
+              }
+            }
+          }
+        }
+
+        function updateSim(dt) {
+          simTime += dt;
+          if (tackleCool > 0) tackleCool -= dt;
+          if (ball.ignoreT > 0) ball.ignoreT -= dt;
+
+          if (ball.state === 'dead') {
+            ball.dead -= dt;
+            if (ball.dead <= 0 && distTo(players[ball.taker], ball.x, ball.y) < 1.4) {
+              give(ball.taker);
+              players[ball.taker].decide = 0.35 + rnd() * 0.4;
+            }
+          } else if (ball.state === 'held') {
+            var h = players[ball.holder];
+            holdTime += dt;
+            ball.x = h.x + Math.cos(h.face) * 0.7;
+            ball.y = h.y + Math.sin(h.face) * 0.7;
+            ball.vx = h.vx;
+            ball.vy = h.vy;
+            carrierDecision(ball.holder, dt);
+            if (ball.state === 'held') tryTackle(dt);
+          } else {
+            ball.x += ball.vx * dt;
+            ball.y += ball.vy * dt;
+            var fr = Math.exp(-0.45 * dt);
+            ball.vx *= fr;
+            ball.vy *= fr;
+            resolveFreeBall();
+          }
+
+          movePlayers(dt);
+
+          /* 막힘 방지: 공이 7초 넘게 제자리면 가운데에서 다시 시작한다 */
+          var mdx = ball.x - stall.x;
+          var mdy = ball.y - stall.y;
+          if (mdx * mdx + mdy * mdy > 1) {
+            stall.x = ball.x;
+            stall.y = ball.y;
+            stall.t = 0;
+          } else {
+            stall.t += dt;
+            if (stall.t > 7) {
+              stall.t = 0;
+              stats.stalls++;
+              startKickoff(rnd() < 0.5 ? 0 : 1);
+            }
+          }
+        }
+
+        /* ---------- 그리기: 조감도 ---------- */
+
+        var mw = 0;
+        var mh = 0;
+        var ms = 1;
+        var vw = 0;
+        var vh = 0;
+        var dpr = 1;
+
+        function mx(x) {
+          return mw / 2 + x * ms;
+        }
+        function my(y) {
+          return mh / 2 - y * ms;
+        }
+
+        /* 카메라의 조준선이 목표 높이의 평면과 만나는 점까지의 수평 거리 */
+        function aimDistance(cam) {
+          if (cam.tilt > -0.03) return 170;
+          return Math.min(170, (cam.z - AIM_Z) / Math.tan(-cam.tilt));
+        }
+
+        function playerColor(p) {
+          if (p.role === 'gk') return p.team === 0 ? palette.gkA : palette.gkB;
+          return p.team === 0 ? palette.teamA : palette.teamB;
+        }
+
+        function renderMap() {
+          var c = cm;
+          var i;
+          c.clearRect(0, 0, mw, mh);
+
+          /* 잔디 */
+          c.fillStyle = palette.pitchA;
+          c.fillRect(mx(-HL), my(HW), L * ms, W * ms);
+          c.fillStyle = palette.pitchB;
+          var sw = L / STRIPES;
+          for (i = 1; i < STRIPES; i += 2) {
+            c.fillRect(mx(-HL + i * sw), my(HW), sw * ms, W * ms);
+          }
+
+          /* 선과 골대 */
+          c.strokeStyle = palette.pitchLine;
+          c.lineWidth = Math.max(1, ms * 0.3);
+          c.lineJoin = 'round';
+          c.beginPath();
+          for (i = 0; i < LINES.length; i++) {
+            var pl = LINES[i];
+            for (var q = 0; q < pl.length; q++) {
+              if (q === 0) c.moveTo(mx(pl[q][0]), my(pl[q][1]));
+              else c.lineTo(mx(pl[q][0]), my(pl[q][1]));
+            }
+          }
+          c.stroke();
+          c.strokeStyle = palette.goal;
+          c.lineWidth = Math.max(1.2, ms * 0.4);
+          c.strokeRect(mx(HL), my(3.66), 2 * ms, 7.32 * ms);
+          c.strokeRect(mx(-HL - 2), my(3.66), 2 * ms, 7.32 * ms);
+
+          /* 카메라가 담는 범위(부채꼴)와 조준선 */
+          c.fillStyle = palette.wedge;
+          for (i = 0; i < cams.length; i++) {
+            var cam = cams[i];
+            var half = cam.hfov / 2;
+            var R = Math.min(190, aimDistance(cam) / Math.cos(half));
+            c.beginPath();
+            c.moveTo(mx(cam.x), my(cam.y));
+            c.lineTo(
+              mx(cam.x + Math.cos(cam.pan - half) * R),
+              my(cam.y + Math.sin(cam.pan - half) * R),
+            );
+            c.lineTo(
+              mx(cam.x + Math.cos(cam.pan + half) * R),
+              my(cam.y + Math.sin(cam.pan + half) * R),
+            );
+            c.closePath();
+            c.fill();
+          }
+          c.lineWidth = 1.1;
+          for (i = 0; i < cams.length; i++) {
+            var cs = cams[i];
+            var ad = aimDistance(cs);
+            c.strokeStyle = cs.locked ? palette.sightLocked : palette.sightMoving;
+            c.beginPath();
+            c.moveTo(mx(cs.x), my(cs.y));
+            c.lineTo(mx(cs.x + Math.cos(cs.pan) * ad), my(cs.y + Math.sin(cs.pan) * ad));
+            c.stroke();
+          }
+
+          /* 목표 지점 */
+          var tx = mx(target.x);
+          var ty = my(target.y);
+          var r0 = Math.max(7, 2.6 * ms);
+          var ph = (pulse % 1.4) / 1.4;
+          if (ZOOM_MATCH) {
+            /* 9개 화면이 가로로 담는 범위(휠로 바뀐다) */
+            c.lineWidth = 1;
+            c.strokeStyle = 'rgba(' + palette.targetRgb + ', 0.6)';
+            c.setLineDash([3, 3]);
+            c.beginPath();
+            c.arc(tx, ty, (frameW / 2) * ms, 0, TAU);
+            c.stroke();
+            c.setLineDash([]);
+          }
+          c.lineWidth = 1.2;
+          c.strokeStyle = 'rgba(' + palette.targetRgb + ', ' + (0.55 * (1 - ph)).toFixed(3) + ')';
+          c.beginPath();
+          c.arc(tx, ty, r0 + ph * 11, 0, TAU);
+          c.stroke();
+          c.lineWidth = 1.7;
+          c.strokeStyle = 'rgba(' + palette.targetRgb + ', 0.95)';
+          c.beginPath();
+          c.arc(tx, ty, r0, 0, TAU);
+          c.moveTo(tx - r0 - 4, ty);
+          c.lineTo(tx - r0 + 3, ty);
+          c.moveTo(tx + r0 - 3, ty);
+          c.lineTo(tx + r0 + 4, ty);
+          c.moveTo(tx, ty - r0 - 4);
+          c.lineTo(tx, ty - r0 + 3);
+          c.moveTo(tx, ty + r0 - 3);
+          c.lineTo(tx, ty + r0 + 4);
+          c.stroke();
+
+          /* 선수와 공 */
+          var pr = clamp(1.05 * ms, 2.6, 5);
+          c.lineWidth = 1;
+          c.strokeStyle = palette.playerStroke;
+          for (i = 0; i < players.length; i++) {
+            var p = players[i];
+            c.fillStyle = playerColor(p);
+            c.beginPath();
+            c.arc(mx(p.x), my(p.y), pr, 0, TAU);
+            c.fill();
+            c.stroke();
+          }
+          c.fillStyle = palette.ball;
+          c.beginPath();
+          c.arc(mx(ball.x), my(ball.y), Math.max(2, pr * 0.62), 0, TAU);
+          c.fill();
+          c.stroke();
+
+          /* 카메라와 번호 */
+          var fontPx = mw < 380 ? 9 : 10.5;
+          c.font = '600 ' + fontPx + 'px ' + monoFont;
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          for (i = 0; i < cams.length; i++) {
+            var cb = cams[i];
+            var X = mx(cb.x);
+            var Y = my(cb.y);
+            c.save();
+            c.translate(X, Y);
+            c.rotate(-cb.pan);
+            c.fillStyle = palette.camBody;
+            roundRect(c, -6, -4, 10, 8, 2);
+            c.fill();
+            roundRect(c, 3.5, -2.4, 4, 4.8, 1);
+            c.fill();
+            c.restore();
+            var len = Math.sqrt(cb.x * cb.x + cb.y * cb.y) || 1;
+            c.fillStyle = palette.camLabel;
+            c.fillText(String(i + 1), X + (cb.x / len) * 13, Y - (cb.y / len) * 13);
+          }
+        }
+
+        function roundRect(c, x, y, w, h, r) {
+          c.beginPath();
+          c.moveTo(x + r, y);
+          c.arcTo(x + w, y, x + w, y + h, r);
+          c.arcTo(x + w, y + h, x, y + h, r);
+          c.arcTo(x, y + h, x, y, r);
+          c.arcTo(x, y, x + w, y, r);
+          c.closePath();
+        }
+
+        /* ---------- 그리기: 카메라 화면 ---------- */
+
+        /* 지금 그리는 카메라의 위치·축(앞 f, 오른쪽 r, 위 u)·초점거리·화면 중심 */
+        var vcx = 0;
+        var vcy = 0;
+        var vcz = 0;
+        var vfx = 0;
+        var vfy = 0;
+        var vfz = 0;
+        var vrx = 0;
+        var vry = 0;
+        var vux = 0;
+        var vuy = 0;
+        var vuz = 0;
+        var vF = 1;
+        var vox = 0;
+        var voy = 0;
+        var ptA = new Float64Array(3);
+        var ptB = new Float64Array(3);
+        var polyIn = new Float64Array(3 * 8);
+        var polyOut = new Float64Array(3 * 12);
+        var order = [];
+        var depth = [];
+
+        function setView(cam, x0, y0, w, h) {
+          var cp = Math.cos(cam.pan);
+          var sp = Math.sin(cam.pan);
+          var ct = Math.cos(cam.tilt);
+          var st = Math.sin(cam.tilt);
+          vcx = cam.x;
+          vcy = cam.y;
+          vcz = cam.z;
+          vfx = ct * cp;
+          vfy = ct * sp;
+          vfz = st;
+          vrx = sp;
+          vry = -cp;
+          vux = -cp * st;
+          vuy = -sp * st;
+          vuz = ct;
+          vF = w / 2 / Math.tan(cam.hfov / 2);
+          vox = x0 + w / 2;
+          voy = y0 + h / 2;
+        }
+
+        /* 세계 좌표 → 카메라 좌표(오른쪽, 위, 앞) */
+        function toCam(x, y, z, out, o) {
+          var dx = x - vcx;
+          var dy = y - vcy;
+          var dz = z - vcz;
+          out[o] = dx * vrx + dy * vry;
+          out[o + 1] = dx * vux + dy * vuy + dz * vuz;
+          out[o + 2] = dx * vfx + dy * vfy + dz * vfz;
+        }
+
+        /* 바닥 위의 사각형을 카메라 앞쪽만 남기고 칠한다 */
+        function fillGround(c, q, color) {
+          var i;
+          for (i = 0; i < 4; i++) toCam(q[i * 2], q[i * 2 + 1], 0, polyIn, i * 3);
+          var m = 0;
+          for (i = 0; i < 4; i++) {
+            var a = i * 3;
+            var b = ((i + 1) % 4) * 3;
+            var za = polyIn[a + 2];
+            var zb = polyIn[b + 2];
+            var ain = za >= NEAR;
+            var bin = zb >= NEAR;
+            if (ain) {
+              polyOut[m * 3] = polyIn[a];
+              polyOut[m * 3 + 1] = polyIn[a + 1];
+              polyOut[m * 3 + 2] = za;
+              m++;
+            }
+            if (ain !== bin) {
+              var t = (NEAR - za) / (zb - za);
+              polyOut[m * 3] = polyIn[a] + (polyIn[b] - polyIn[a]) * t;
+              polyOut[m * 3 + 1] = polyIn[a + 1] + (polyIn[b + 1] - polyIn[a + 1]) * t;
+              polyOut[m * 3 + 2] = NEAR;
+              m++;
+            }
+          }
+          if (m < 3) return;
+          c.fillStyle = color;
+          c.beginPath();
+          for (i = 0; i < m; i++) {
+            var X = vox + (vF * polyOut[i * 3]) / polyOut[i * 3 + 2];
+            var Y = voy - (vF * polyOut[i * 3 + 1]) / polyOut[i * 3 + 2];
+            if (i === 0) c.moveTo(X, Y);
+            else c.lineTo(X, Y);
+          }
+          c.closePath();
+          c.fill();
+        }
+
+        /* 선분 하나를 지금 경로에 더한다(카메라 뒤쪽은 잘라 낸다) */
+        function addSeg(c, x1, y1, z1, x2, y2, z2) {
+          toCam(x1, y1, z1, ptA, 0);
+          toCam(x2, y2, z2, ptB, 0);
+          var za = ptA[2];
+          var zb = ptB[2];
+          if (za < NEAR && zb < NEAR) return;
+          var ax = ptA[0];
+          var ay = ptA[1];
+          var bx = ptB[0];
+          var by = ptB[1];
+          var t;
+          if (za < NEAR) {
+            t = (NEAR - za) / (zb - za);
+            ax += (bx - ax) * t;
+            ay += (by - ay) * t;
+            za = NEAR;
+          } else if (zb < NEAR) {
+            t = (NEAR - za) / (zb - za);
+            bx = ax + (bx - ax) * t;
+            by = ay + (by - ay) * t;
+            zb = NEAR;
+          }
+          c.moveTo(vox + (vF * ax) / za, voy - (vF * ay) / za);
+          c.lineTo(vox + (vF * bx) / zb, voy - (vF * by) / zb);
+        }
+
+        function drawPlayer(c, p, X, Yb, k, hpx, squash) {
+          var shirt =
+            p.role === 'gk'
+              ? p.team === 0
+                ? VID.gkA
+                : VID.gkB
+              : p.team === 0
+                ? VID.teamA
+                : VID.teamB;
+          var w = 0.5 * k;
+          c.fillStyle = VID.shadow;
+          c.beginPath();
+          c.ellipse(X, Yb, 0.46 * k, 0.46 * k * squash, 0, 0, TAU);
+          c.fill();
+          if (hpx < 7) {
+            c.fillStyle = shirt;
+            c.fillRect(X - Math.max(1, w / 2), Yb - hpx, Math.max(2, w), hpx);
+            return;
+          }
+          var speed = Math.min(1, Math.sqrt(p.vx * p.vx + p.vy * p.vy) / 5);
+          var swing = Math.sin(p.stride) * 0.13 * k * speed;
+          var legW = Math.max(1.2, 0.15 * k);
+          var legH = 0.47 * hpx;
+          c.fillStyle = p.team === 0 ? VID.teamAShorts : VID.teamBShorts;
+          c.fillRect(X - 0.11 * k - legW / 2 + swing, Yb - legH, legW, legH);
+          c.fillRect(X + 0.11 * k - legW / 2 - swing, Yb - legH, legW, legH);
+          c.fillStyle = shirt;
+          c.fillRect(X - w / 2, Yb - 0.84 * hpx, w, 0.42 * hpx);
+          c.fillStyle = VID.skin;
+          c.beginPath();
+          c.arc(X, Yb - 0.92 * hpx, Math.max(1.2, 0.1 * hpx), 0, TAU);
+          c.fill();
+        }
+
+        function drawView(c, cam, index, x0, y0, w, h) {
+          var i;
+          var q;
+          setView(cam, x0, y0, w, h);
+
+          c.save();
+          roundRect(c, x0, y0, w, h, Math.min(8, w * 0.05));
+          c.clip();
+
+          /* 관중석, 경기장 둘레, 잔디 */
+          c.fillStyle = VID.stand;
+          c.fillRect(x0, y0, w, h);
+          fillGround(c, APRON, VID.apron);
+          fillGround(c, PITCH, VID.pitchA);
+          for (i = 0; i < STRIPE_QUADS.length; i++) fillGround(c, STRIPE_QUADS[i], VID.pitchB);
+
+          /* 선 */
+          c.strokeStyle = VID.line;
+          c.lineWidth = Math.max(1, w / 150);
+          c.lineJoin = 'round';
+          c.beginPath();
+          for (i = 0; i < LINES.length; i++) {
+            var pl = LINES[i];
+            for (q = 0; q + 1 < pl.length; q++) {
+              addSeg(c, pl[q][0], pl[q][1], 0, pl[q + 1][0], pl[q + 1][1], 0);
+            }
+          }
+          c.stroke();
+
+          /* 골대 */
+          c.lineWidth = Math.max(1.2, w / 110);
+          c.beginPath();
+          for (var s = -1; s <= 1; s += 2) {
+            var gx = s * HL;
+            addSeg(c, gx, -3.66, 0, gx, -3.66, 2.44);
+            addSeg(c, gx, 3.66, 0, gx, 3.66, 2.44);
+            addSeg(c, gx, -3.66, 2.44, gx, 3.66, 2.44);
+            addSeg(c, gx, -3.66, 2.44, gx + s * 2, -3.66, 0);
+            addSeg(c, gx, 3.66, 2.44, gx + s * 2, 3.66, 0);
+            addSeg(c, gx + s * 2, -3.66, 0, gx + s * 2, 3.66, 0);
+          }
+          c.stroke();
+
+          /* 목표 지점(바닥의 고리) */
+          c.strokeStyle = VID.ring;
+          c.lineWidth = Math.max(1.2, w / 120);
+          c.beginPath();
+          for (i = 0; i < 24; i++) {
+            var a0 = (i / 24) * TAU;
+            var a1 = ((i + 1) / 24) * TAU;
+            addSeg(
+              c,
+              target.x + Math.cos(a0) * 2.2,
+              target.y + Math.sin(a0) * 2.2,
+              0.02,
+              target.x + Math.cos(a1) * 2.2,
+              target.y + Math.sin(a1) * 2.2,
+              0.02,
+            );
+          }
+          c.stroke();
+
+          /* 선수와 공: 먼 것부터 */
+          var n = players.length + 1;
+          for (i = 0; i < n; i++) {
+            if (i < players.length) toCam(players[i].x, players[i].y, 0, ptA, 0);
+            else toCam(ball.x, ball.y, 0.11, ptA, 0);
+            depth[i] = ptA[2];
+            order[i] = i;
+          }
+          order.length = n;
+          for (i = 1; i < n; i++) {
+            var oi = order[i];
+            var j = i - 1;
+            while (j >= 0 && depth[order[j]] < depth[oi]) {
+              order[j + 1] = order[j];
+              j--;
+            }
+            order[j + 1] = oi;
+          }
+          var squash = Math.max(0.2, -vfz);
+          for (i = 0; i < n; i++) {
+            var id = order[i];
+            if (depth[id] < NEAR) continue;
+            if (id < players.length) {
+              var p = players[id];
+              toCam(p.x, p.y, 0, ptA, 0);
+              toCam(p.x, p.y, PLAYER_H, ptB, 0);
+              if (ptB[2] < NEAR) continue;
+              var k = vF / ptA[2];
+              var X = vox + k * ptA[0];
+              var Yb = voy - k * ptA[1];
+              var Yt = voy - (vF * ptB[1]) / ptB[2];
+              if (X < x0 - 40 || X > x0 + w + 40) continue;
+              drawPlayer(c, p, X, Yb, k, Math.max(Yb - Yt, 0.6 * k), squash);
+            } else {
+              toCam(ball.x, ball.y, 0.11, ptA, 0);
+              var kb = vF / ptA[2];
+              c.fillStyle = VID.ball;
+              c.strokeStyle = 'rgba(0, 0, 0, 0.45)';
+              c.lineWidth = 0.8;
+              c.beginPath();
+              c.arc(vox + kb * ptA[0], voy - kb * ptA[1], Math.max(1.6, 0.2 * kb), 0, TAU);
+              c.fill();
+              c.stroke();
+            }
+          }
+          c.restore();
+
+          /* 화면 가운데 표시 */
+          c.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+          c.lineWidth = 1;
+          c.beginPath();
+          c.moveTo(vox - 7, voy);
+          c.lineTo(vox - 2.5, voy);
+          c.moveTo(vox + 2.5, voy);
+          c.lineTo(vox + 7, voy);
+          c.moveTo(vox, voy - 7);
+          c.lineTo(vox, voy - 2.5);
+          c.moveTo(vox, voy + 2.5);
+          c.lineTo(vox, voy + 7);
+          c.stroke();
+
+          /* 이름표와 상태 */
+          var small = w < 135;
+          var fontPx = small ? 8.5 : 10;
+          var label = 'CAM ' + (index + 1);
+          c.font = '600 ' + fontPx + 'px ' + monoFont;
+          c.textAlign = 'left';
+          c.textBaseline = 'middle';
+          var tw = c.measureText(label).width;
+          var pad = small ? 4 : 6;
+          var lh = small ? 13 : 16;
+          var lx = x0 + pad;
+          var ly = y0 + pad;
+          c.fillStyle = VID.labelBg;
+          roundRect(c, lx, ly, tw + (small ? 16 : 20), lh, lh / 2);
+          c.fill();
+          c.fillStyle = cam.locked ? VID.locked : VID.moving;
+          c.beginPath();
+          c.arc(lx + (small ? 6 : 8), ly + lh / 2, small ? 2.2 : 2.8, 0, TAU);
+          c.fill();
+          c.fillStyle = VID.labelFg;
+          c.fillText(label, lx + (small ? 11 : 14), ly + lh / 2 + 0.5);
+
+          /* 계산한 팬·틸트 각(넓은 화면에서만) */
+          if (w >= 150) {
+            var panDeg = wrapAngle(cam.pan - cam.home) / DEG;
+            var tiltDeg = cam.tilt / DEG;
+            var txt =
+              'P ' +
+              (panDeg >= 0 ? '+' : '−') +
+              Math.abs(panDeg).toFixed(1) +
+              '° T −' +
+              Math.abs(tiltDeg).toFixed(1) +
+              '°';
+            c.font = '500 9.5px ' + monoFont;
+            var aw = c.measureText(txt).width;
+            c.fillStyle = VID.labelBg;
+            roundRect(c, x0 + 6, y0 + h - 21, aw + 12, 15, 7.5);
+            c.fill();
+            c.fillStyle = 'rgba(255, 255, 255, 0.92)';
+            c.fillText(txt, x0 + 12, y0 + h - 13);
+          }
+        }
+
+        function renderViews() {
+          var c = cv;
+          c.clearRect(0, 0, vw, vh);
+          var gap = vw < 420 ? 4 : 6;
+          var cw = (vw - gap * 2) / 3;
+          var ch = (vh - gap * 2) / 3;
+          for (var i = 0; i < cams.length; i++) {
+            var col = i % 3;
+            var row = (i / 3) | 0;
+            drawView(c, cams[i], i, col * (cw + gap), row * (ch + gap), cw, ch);
+          }
+        }
+
+        /* ---------- 상태 표시 ---------- */
+
+        var statusClock = 0;
+        var lastStatusText = '';
+        var lastState = '';
+
+        function syncStatus(force) {
+          var n = 0;
+          for (var i = 0; i < cams.length; i++) if (cams[i].locked) n++;
+          var state = n === cams.length ? 'locked' : 'moving';
+          var text =
+            (mode === 'manual' ? '가리킨 지점' : '공 추적') +
+            ' · ' +
+            n +
+            '/' +
+            cams.length +
+            ' 정렬';
+          if (!coarseQuery.matches) text += ' · 줌 ' + (FRAME_W / frameW).toFixed(1) + '×';
+          if (!force && statusClock > 0) return;
+          statusClock = 0.15;
+          if (statusTextEl && text !== lastStatusText) {
+            statusTextEl.textContent = text;
+            lastStatusText = text;
+          }
+          if (statusEl && state !== lastState) {
+            statusEl.setAttribute('data-state', state);
+            lastState = state;
+          }
+        }
+
+        function renderAll() {
+          renderMap();
+          renderViews();
+        }
+
+        function setupSize() {
+          var r1 = mapCanvas.getBoundingClientRect();
+          var r2 = viewsCanvas.getBoundingClientRect();
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          mw = Math.max(1, Math.round(r1.width));
+          mh = Math.max(1, Math.round(r1.height));
+          vw = Math.max(1, Math.round(r2.width));
+          vh = Math.max(1, Math.round(r2.height));
+          mapCanvas.width = Math.round(mw * dpr);
+          mapCanvas.height = Math.round(mh * dpr);
+          viewsCanvas.width = Math.round(vw * dpr);
+          viewsCanvas.height = Math.round(vh * dpr);
+          cm.setTransform(dpr, 0, 0, dpr, 0, 0);
+          cv.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ms = Math.min(mw / (VX * 2), mh / (VY * 2));
+        }
+
+        /* ---------- 루프와 입력 ---------- */
+
+        var rafId = 0;
+        var lastTime = 0;
+        var isVisible = true;
+
+        function step(dt) {
+          updateSim(dt);
+          updateTarget(dt);
+          updateCams(dt);
+          statusClock -= dt;
+          syncStatus(false);
+        }
+
+        function tick(now) {
+          if (!isVisible || document.hidden || reducedQuery.matches) {
+            rafId = 0;
+            return;
+          }
+          var dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
+          lastTime = now;
+          step(dt);
+          renderAll();
+          rafId = window.requestAnimationFrame(tick);
+        }
+
+        function renderStill() {
+          snapCams();
+          syncStatus(true);
+          renderAll();
+        }
+
+        function startLoop() {
+          if (reducedQuery.matches) {
+            renderStill();
+            return;
+          }
+          if (!rafId && isVisible && !document.hidden) {
+            lastTime = 0;
+            rafId = window.requestAnimationFrame(tick);
+          }
+        }
+
+        function stopLoop() {
+          if (rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        }
+
+        function worldFromEvent(e) {
+          var r = mapCanvas.getBoundingClientRect();
+          return {
+            x: (e.clientX - r.left - mw / 2) / ms,
+            y: (mh / 2 - (e.clientY - r.top)) / ms,
+          };
+        }
+
+        function onPitch(w) {
+          return Math.abs(w.x) <= HL + 4 && Math.abs(w.y) <= HW + 4;
+        }
+
+        function setManual(w, hold) {
+          target.x = clamp(w.x, -HL, HL);
+          target.y = clamp(w.y, -HW, HW);
+          mode = 'manual';
+          holdLeft = hold;
+          if (reducedQuery.matches) renderStill();
+        }
+
+        mapStage.addEventListener(
+          'pointermove',
+          function (e) {
+            var w = worldFromEvent(e);
+            if (e.pointerType === 'touch') {
+              if (onPitch(w)) setManual(w, TOUCH_HOLD);
+              return;
+            }
+            if (onPitch(w)) {
+              hovering = true;
+              setManual(w, MOUSE_HOLD);
+            } else {
+              hovering = false;
+            }
+          },
+          { passive: true },
+        );
+
+        mapStage.addEventListener(
+          'pointerdown',
+          function (e) {
+            var w = worldFromEvent(e);
+            if (!onPitch(w)) return;
+            var touch = e.pointerType === 'touch';
+            if (!touch) hovering = true;
+            setManual(w, touch ? TOUCH_HOLD : MOUSE_HOLD);
+          },
+          { passive: true },
+        );
+
+        function endHover() {
+          hovering = false;
+        }
+        mapStage.addEventListener('pointerleave', endHover, { passive: true });
+        mapStage.addEventListener('pointercancel', endHover, { passive: true });
+
+        /*
+         * 휠 줌: 조감도 위에서 휠을 굴리면 화면에 담는 폭이 바뀌고, 9대가 함께 줌인·줌아웃한다.
+         * 페이지를 굴리던 휠이 조감도 위를 지나가는 동안에는 가로채지 않는다(잠깐 멈춘 뒤 굴리면 줌).
+         */
+        var lastPageWheel = -1e9;
+        mapStage.addEventListener(
+          'wheel',
+          function (e) {
+            var now = e.timeStamp;
+            if (!e.ctrlKey && now - lastPageWheel < WHEEL_GRACE) {
+              lastPageWheel = now;
+              return;
+            }
+            var dy = e.deltaY;
+            if (e.deltaMode === 1) dy *= 16;
+            else if (e.deltaMode === 2) dy *= 100;
+            if (!dy) return;
+            e.preventDefault();
+            var next = clamp(
+              frameW * Math.exp(clamp(dy, -240, 240) * (e.ctrlKey ? WHEEL_PINCH : WHEEL_STEP)),
+              FRAME_MIN,
+              FRAME_MAX,
+            );
+            if (next === frameW) return;
+            frameW = next;
+            if (reducedQuery.matches) renderStill();
+            else syncStatus(true);
+          },
+          { passive: false },
+        );
+        window.addEventListener(
+          'wheel',
+          function (e) {
+            if (!mapStage.contains(e.target)) lastPageWheel = e.timeStamp;
+          },
+          { passive: true },
+        );
+
+        figure.classList.add('is-live');
+        if (barEl) barEl.hidden = false;
+        if (jsNoteEl) jsNoteEl.hidden = false;
+        if (hintEl && coarseQuery.matches) {
+          hintEl.textContent = '경기장을 누르면 카메라 9대가 그 지점을 봅니다';
+        }
+
+        readPalette();
+        setupSize();
+        seedSim();
+        syncStatus(true);
+        renderAll();
+
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(
+            function (entries) {
+              isVisible = Boolean(entries[0] && entries[0].isIntersecting);
+              if (isVisible) startLoop();
+              else stopLoop();
+            },
+            { threshold: 0.02 },
+          );
+          io.observe(figure);
+        }
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) stopLoop();
+          else startLoop();
+        });
+
+        if ('MutationObserver' in window) {
+          var mo = new MutationObserver(function () {
+            readPalette();
+            renderAll();
+          });
+          mo.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme'],
+          });
+        }
+
+        if (typeof reducedQuery.addEventListener === 'function') {
+          reducedQuery.addEventListener('change', function () {
+            stopLoop();
+            startLoop();
+          });
+        }
+
+        var resizeTimer = 0;
+        function handleResize() {
+          window.clearTimeout(resizeTimer);
+          resizeTimer = window.setTimeout(function () {
+            setupSize();
+            renderAll();
+          }, 120);
+        }
+
+        if ('ResizeObserver' in window) {
+          var ro = new ResizeObserver(handleResize);
+          ro.observe(mapStage);
+        } else {
+          window.addEventListener('resize', handleResize);
+        }
+
+        startLoop();
+      } catch (err) {
+        /* 캔버스가 실패하면 빌드 때 만든 정지 조감도를 그대로 둔다. */
+      }
+    }
+
+    var figures = document.querySelectorAll('[data-gimbal-demo]');
+    for (var fi = 0; fi < figures.length; fi++) init(figures[fi]);
+  })();
+})();</script>  <div class="media-gallery media-gallery--grid"><figure class="media-card media-card--embed"><div class="media-frame media-frame--embed" data-video-embed data-video-id="FaKJmcdB71E" data-video-start="0" data-video-title="3D 캘리브레이션 시연 · 야구"><span class="media-badge media-badge--step-1"><span class="media-badge__dot" aria-hidden="true"></span><span>3D 캘리브레이션 시연 · 야구</span></span><img src="/media/calibration-projection.jpg" alt="" decoding="async"><a class="media-play" href="https://www.youtube.com/watch?v=FaKJmcdB71E" target="_blank" rel="noopener noreferrer" aria-label="영상 재생: 3D 캘리브레이션 시연 · 야구" data-video-play><span class="media-play__btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M8.5 5.6v12.8a.7.7 0 0 0 1.07.6l10.1-6.4a.7.7 0 0 0 0-1.2L9.57 5a.7.7 0 0 0-1.07.6z"></path></svg></span></a></div><figcaption class="media-video-print-caption">
+영상 · youtu.be/FaKJmcdB71E</figcaption></figure><figure class="media-card media-card--image"><a class="media-frame media-frame--image" href="/media/gimbal-cameras.jpg" target="_blank" rel="noopener noreferrer"><span class="media-badge media-badge--step-2"><span class="media-badge__dot" aria-hidden="true"></span><span>3축 짐벌 카메라</span></span><img src="/media/gimbal-cameras.jpg" alt="3축 짐벌 카메라" decoding="async"></a></figure></div> </div> </section> <nav class="detail-toc no-print" aria-label="이 글의 목차"> <span class="detail-toc__label">목차</span> <ol class="detail-toc__list"> <li> <a class="detail-toc__pill" href="#sec-0"> 시스템별 기간과 기여 </a> </li><li> <a class="detail-toc__pill" href="#sec-1"> 지금 일과의 연결 </a> </li> </ol> </nav> <section class="case-detail-sections" aria-label="상세 내용"> <div class="detail-flow"> <h2 id="sec-0" class="detail-block detail-block--heading"> 시스템별 기간과 기여 </h2><div class="detail-block detail-block--wide"> <div class="table-card"> <div class="table-scroll"> <table class="data-table"> <thead> <tr> <th scope="col">시스템</th><th scope="col">기간</th><th scope="col">기여</th><th scope="col">내용</th><th scope="col">적용</th> </tr> </thead> <tbody> <tr> <td>3D Calibration System</td><td>2018.03 ~ 2018.06</td><td>전체 설계·개발</td><td>카메라 외부 파라미터 기반 정합. 3D 카메라 포즈 추정과 다채널 2D 투영. 추적, stabilization, AR/MR용 3D 기하 모듈</td><td>회사 서비스 대부분</td> </tr><tr> <td>3축 짐벌 동기화</td><td>2019.06 ~ 2019.12, 2021.06 ~</td><td>1차 개발 담당, 2차 참여</td><td>1차: 3D 카메라 포즈 기반 자세 동기화, 위치·자세 시뮬레이터, 컨트롤러. 2차(Visual Servoing): 3축 정교화 캘리브레이션, 스테레오 3D 렌더링, 특징 매칭 정합</td><td>FIFA 클럽월드컵 (카타르 2020)</td> </tr><tr> <td>모바일 MR 플레이어</td><td>2019.09 ~ 2019.12, 2020.09 ~ 2020.12</td><td>2차 참여</td><td>1차: 3D 캘리브레이션 기반 실시간 객체 증강과 오버레이, 3D 렌더링 시뮬레이터, 분석 도구(스트라이크 판별, 속도, 궤적, 각도). 2차: TensorRT·Darknet 파이프라인, Body Pose 3D 인식</td><td>과제 수준 실증</td> </tr> </tbody> </table> </div> </div> </div><div class="detail-block detail-block--wide"> <div class="figure-gallery"><figure class="figure-item" style="--r:3.8188"><a class="figure-item__frame" href="/media/gimbal-simulator.jpg" target="_blank" rel="noopener noreferrer"><img src="/media/gimbal-simulator.jpg" alt="짐벌 위치·자세 추정 시뮬레이터: 경기장 평면도(왼쪽)와 카메라 배치 3D 화면(오른쪽)" width="1138" height="298" decoding="async"></a><figcaption class="figure-item__caption">짐벌 위치·자세 추정 시뮬레이터: 경기장 평면도(왼쪽)와 카메라 배치 3D 화면(오른쪽)</figcaption></figure></div> </div><h2 id="sec-1" class="detail-block detail-block--heading"> 지금 일과의 연결 </h2><p class="detail-block detail-block--paragraph">온실 로봇의 센서 간 정합 진단과 마커 측위는 이때의 캘리브레이션 경험 위에 있습니다.</p> </div> </section>  <nav class="case-pager no-print" aria-label="다른 사례로 이동"> <a class="case-pager__card" href="/cases/multi-camera-tracking/"> <span class="case-pager__dir">← 이전 사례</span> <span class="case-pager__title">움직이는 종목도 찍는 다채널 리플레이: 카메라 위치 추적</span> </a> <a class="case-pager__card case-pager__card--next" href="/cases/mr-player/"> <span class="case-pager__dir">다음 사례 →</span> <span class="case-pager__title">투구를 3D로 복원해 화면에 얹는 MR 플레이어: 스트라이크 판독, 궤적·속도 분석</span> </a> </nav> <p class="print-updated">최종 업데이트 2026-12-09</p> </div> </main> <script>
+  (function () {
+    try {
+      /* 움직임 줄이기를 켠 사용자에게는 자동 재생 클립을 멈춰 둔다. 재생기 조작으로 다시 볼 수 있다. */
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var stopAutoplay = function () {
+          var clips = document.querySelectorAll('video[autoplay]');
+          for (var c = 0; c < clips.length; c++) {
+            clips[c].removeAttribute('autoplay');
+            clips[c].pause();
+          }
+        };
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', stopAutoplay);
+        } else {
+          stopAutoplay();
+        }
+      }
+
+      document.addEventListener('click', function (event) {
+        var target = event.target;
+        if (!target || !target.closest) return;
+        var play = target.closest('[data-video-play]');
+        if (!play) return;
+        /* 새 탭으로 열려는 누름(보조 키, 가운데 단추)은 링크 그대로 둔다. */
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+
+        var frame = play.closest('[data-video-embed]');
+        if (!frame || frame.classList.contains('is-playing')) return;
+        var id = frame.getAttribute('data-video-id') || '';
+        if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return;
+        var start = parseInt(frame.getAttribute('data-video-start') || '0', 10) || 0;
+
+        event.preventDefault();
+
+        /* 다른 영상이 재생 중이면 표지로 되돌린다. 소리가 겹치지 않게 한 번에 하나만 재생한다. */
+        var others = document.querySelectorAll('[data-video-embed].is-playing');
+        for (var i = 0; i < others.length; i++) {
+          var old = others[i].querySelector('iframe');
+          if (old) others[i].removeChild(old);
+          others[i].classList.remove('is-playing');
+        }
+
+        var iframe = document.createElement('iframe');
+        iframe.src =
+          'https://www.youtube-nocookie.com/embed/' +
+          id +
+          '?autoplay=1&rel=0&playsinline=1' +
+          (start > 0 ? '&start=' + start : '');
+        iframe.title = frame.getAttribute('data-video-title') || '영상';
+        iframe.setAttribute(
+          'allow',
+          'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share',
+        );
+        iframe.setAttribute('allowfullscreen', '');
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        frame.classList.add('is-playing');
+        frame.appendChild(iframe);
+      });
+    } catch (e) {}
+  })();
+</script>  <footer class="site-footer"> <div class="container site-footer__inner">  <div class="footer-meta"> <nav class="footer-nav" aria-label="하단 메뉴"> <a href="/">포트폴리오 펼쳐 보기</a> <span class="footer-sep" aria-hidden="true">·</span> <a href="/cards/">포트폴리오 카드 보기</a> <span class="footer-sep" aria-hidden="true">·</span> <a href="/resume/">이력서</a> <span class="footer-sep" aria-hidden="true">·</span> <a href="#top">맨 위로 ↑</a> </nav>  <p class="footer-updated">최종 업데이트 2026-12-09</p> </div> </div> </footer> <script>
+      (function () {
+        try {
+          var buttons = document.querySelectorAll('[data-theme-toggle]');
+          if (buttons.length) {
+            function getCurrentTheme() {
+              var attr = document.documentElement.dataset.theme;
+              if (attr === 'dark' || attr === 'light') return attr;
+              return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+
+            function applyTheme(theme, persist) {
+              document.documentElement.dataset.theme = theme;
+              document.documentElement.style.colorScheme = theme;
+              if (persist) {
+                try {
+                  localStorage.setItem('theme', theme);
+                } catch (e) {}
+              }
+              var nextLabel = theme === 'dark' ? '밝게' : '어둡게';
+              var ariaLabel = theme === 'dark' ? '밝은 테마로 전환' : '어두운 테마로 전환';
+              for (var i = 0; i < buttons.length; i++) {
+                var btn = buttons[i];
+                btn.setAttribute('aria-label', ariaLabel);
+                btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+                var label = btn.querySelector('[data-theme-label]');
+                if (label) label.textContent = nextLabel;
+              }
+            }
+
+            applyTheme(getCurrentTheme(), false);
+
+            for (var j = 0; j < buttons.length; j++) {
+              buttons[j].addEventListener('click', function () {
+                var next = getCurrentTheme() === 'dark' ? 'light' : 'dark';
+                applyTheme(next, true);
+              });
+            }
+
+            var media = window.matchMedia('(prefers-color-scheme: dark)');
+            if (media && typeof media.addEventListener === 'function') {
+              media.addEventListener('change', function (event) {
+                try {
+                  var stored = localStorage.getItem('theme');
+                  if (stored === 'dark' || stored === 'light') return;
+                } catch (e) {}
+                applyTheme(event.matches ? 'dark' : 'light', false);
+              });
+            }
+          }
+
+          // Ensure collapsible "more" tables print completely
+          var openedForPrint = [];
+          window.addEventListener('beforeprint', function () {
+            openedForPrint = [];
+            var accordions = document.querySelectorAll('details.more-details');
+            for (var a = 0; a < accordions.length; a++) {
+              if (!accordions[a].open) {
+                accordions[a].open = true;
+                openedForPrint.push(accordions[a]);
+              }
+            }
+          });
+          window.addEventListener('afterprint', function () {
+            for (var b = 0; b < openedForPrint.length; b++) {
+              openedForPrint[b].open = false;
+            }
+            openedForPrint = [];
+          });
+        } catch (e) {}
+      })();
+    </script> </body> </html>
