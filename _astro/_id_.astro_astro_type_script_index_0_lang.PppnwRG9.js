@@ -1,0 +1,1 @@
+const e=document.querySelector(".trajectory-key [data-seek]"),t=e?.closest("article")?.querySelector("video");e&&t&&(e.hidden=!1,e.addEventListener("click",()=>{t.currentTime=Number(e.dataset.seek),t.play().catch(()=>t.focus())}));
